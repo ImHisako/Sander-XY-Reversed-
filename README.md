@@ -10,16 +10,28 @@ Copy this loadstring into your **Executor** and run it. Choose **Run Delux** or 
 loadstring(game:HttpGet("https://raw.githubusercontent.com/ImHisako/Sander-XY-Reversed-/main/SanderXY.lua"))()
 ```
 
-Each run fetches the latest [SanderXY.lua](SanderXY.lua) from `main`. To use a fixed copy offline, save the file and open it directly in your Executor. It includes all eight modules.
+Each run fetches [SanderXY.lua](SanderXY.lua) from `main`. To use a fixed copy, save the file and open it directly in your Executor. It includes all ten modules.
 
-Use **Settings → Go back to the menu.** to change editions. **Left Ctrl** or the button at the top reopens a hidden window.
+Use **Settings → Go back to the menu.** to change editions. **Left Ctrl** or the button at the top reopens a hidden window. To update an open session, return to the menu and run the loadstring again before choosing an edition.
 
-| Edition | Controls |
-| --- | --- |
-| Free | Click Teleport, walk speed, jump power or height, gravity, multiple jumps and No Sit |
-| Delux | All Free controls plus FreeCam, Telekinesis, Color Trail and Blue Flames |
+## Edition controls
+
+**Run Free** and **Run Delux** open separate editions. The title bar shows which one is active. Both include **Settings** for Click Teleport and returning to the launcher, and **PG** for walk speed, jump power or height, gravity, multiple jumps and No Sit.
+
+| Edition | Tab | Controls |
+| --- | --- | --- |
+| Free | You | Local roleplay name, bio, name presets and RGB text |
+| Free | Skin | Body colors, Rainbow Skin, accessory visibility and reset |
+| Free | Fun | Smoke, glow, fire colors, cycling fire and three trails |
+| Free | Tools | FreeCam and Telekinesis |
+| Free | People | Local spectator view, field of view and camera reset |
+| Free | Radio | 62 playlist entries, custom audio ID, playback, loop and volume |
+| Delux | Delux | FreeCam and Telekinesis |
+| Delux | Effects | Color Trail and Blue Flames |
 
 Select a tool to add it to your backpack, then equip it. In FreeCam, use WASD to move, Q/E to descend or ascend, and the mouse wheel to zoom. Unequip to restore your camera. Telekinesis moves a local glowing orb.
+
+In Free, **You**, **Skin** and **Fun** preview changes on your own client. In **Radio**, pick a track or enter an ID and press **Play**. Playback is local and depends on audio permissions in the experience. Returning to the menu stops the radio, restores your view and removes the previews.
 
 ## What changed in Delux
 
@@ -29,22 +41,24 @@ Both **Run Delux** buttons now open the same local edition without checking the 
 
 ## Reverse-engineered architecture
 
-The original launcher downloaded separate Free and Delux scripts. They duplicated most of the interface logic, and Delux depended on a missing file called `SanderXYdeluxui.lua`. The reconstruction shares one interface and one set of controls. Selecting Delux adds tools and effects to the same window.
+The original launcher downloaded separate Free and Delux scripts. They duplicated most of the interface logic, and Delux depended on a missing file called `SanderXYdeluxui.lua`. The reconstruction shares the window, settings and movement controls. The hub starts only the selected edition. Free registers its own tabs independently of Delux.
 
-Both entry points call `Main` with the same eight modules. [SanderXY.lua](SanderXY.lua) embeds them as Luau functions. [Loader.lua](Loader.lua) downloads, verifies and compiles each file before starting the launcher.
+Both entry points call `Main` with the same ten modules. [SanderXY.lua](SanderXY.lua) embeds them as Luau functions. [Loader.lua](Loader.lua) downloads, verifies and compiles each file before starting the launcher.
 
 | Module | Reconstructed source | Role |
 | --- | --- | --- |
 | Main | [main.lua](Cracked%20Version/main.lua) | Runs the intro, shows the edition selector and opens the hub. |
 | Intro | [SanderXYINTRO.lua](Cracked%20Version/SanderXYINTRO.lua) | Displays the loading animation and removes it when finished. |
-| Hub | [etghrltiojktvipdasdfsdfsd.lua](Cracked%20Version/etghrltiojktvipdasdfsdfsd.lua) | Builds the shared controls, loads Delux when selected and cleans up when returning to the menu. |
+| Hub | [Hub.lua](Cracked%20Version/Hub.lua) | Builds Settings and PG, starts the selected edition and cleans up on return to the menu. |
+| Free | [etghrltiojktvipdasdfsdfsd.lua](Cracked%20Version/etghrltiojktvipdasdfsdfsd.lua) | Registers the Free avatar, effects, tools, camera and radio controls. |
+| FreeRadio | [FreeRadio.lua](Cracked%20Version/FreeRadio.lua) | Stores the three original playlists and controls local audio playback for Free. |
 | UI | [SanderXYUI.lua](Cracked%20Version/SanderXYUI.lua) | Provides windows, tabs, buttons, sliders and notifications for both editions. |
 | ClickTeleport | [Click Teleport.lua](Cracked%20Version/Click%20Teleport.lua) | Creates the shared tool for moving to a selected point. |
-| Delux | [main11.lua](Cracked%20Version/main11.lua) | Registers the two extra tools and restores enabled visual effects after respawn. |
+| Delux | [main11.lua](Cracked%20Version/main11.lua) | Registers the Delux and Effects tabs and restores enabled effects after respawn. |
 | FreeCam | [FreeCamBySanderDev.lua](Cracked%20Version/FreeCamBySanderDev.lua) | Completes the unfinished camera controls and restores the previous view on unequip. |
 | Telekinesis | [Telekinesis.lua](Cracked%20Version/Telekinesis.lua) | Creates a local orb, moves it while the player holds the control and removes it on unequip. |
 
-The [archive](Cracked%20Version/Archive/) preserves earlier Free, Delux and Telekinesis sources as text for comparison. These files contain external code links. Do not execute them. Neither entry point runs the archive, the ScriptBlox analytics client or the original server actions against other players.
+This build reconstructs the local features listed above. The [source listings](Original%20Source%20Code/) and [archive](Cracked%20Version/Archive/) are for comparison only. Neither entry point runs those files, the ScriptBlox analytics client, third-party script downloads or the original server actions against other players.
 
 ## Modular GitHub loader
 
@@ -61,7 +75,7 @@ node tools/build.mjs
 node tools/build.mjs --check
 ```
 
-The first command rebuilds the standalone script and refreshes the eight hashes in the loader. The second checks that the generated files match the source. Publish the modules, loader and standalone file together.
+The first command rebuilds the standalone script and refreshes the module hashes in the loader. The second checks that the generated files match the source. Publish the modules, loader and standalone file together.
 
 ## Credits
 

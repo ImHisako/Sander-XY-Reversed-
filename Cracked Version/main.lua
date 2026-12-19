@@ -6,9 +6,16 @@ local players = game:GetService("Players")
 if not players.LocalPlayer then players:GetPropertyChangedSignal("LocalPlayer"):Wait() end
 local player = players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
-if playerGui:FindFirstChild("SanderXYLauncher") or playerGui:FindFirstChild("SanderXYHub") then
+local existing = playerGui:FindFirstChild("SanderXYLauncher")
+if playerGui:FindFirstChild("SanderXYHub") then
 	warn(prefix .. " Already open. Press Left Ctrl if the window is hidden.")
 	return
+end
+if existing then
+	local title = existing:FindFirstChild("Brand", true)
+	if not existing:IsA("ScreenGui") or not existing.Enabled or not title
+		or not title:IsA("TextLabel") or title.Text ~= modules.Brand then return end
+	existing:Destroy()
 end
 
 local tbl = {}
@@ -844,7 +851,7 @@ tbl["7a"].FontFace = Font.new(
 tbl["7a"].TextColor3 = Color3.fromRGB(57, 255, 255)
 tbl["7a"].Size = UDim2.new(0, 109, 0, 60)
 tbl["7a"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-tbl["7a"].Text = "Free • Movement and teleport"
+tbl["7a"].Text = "Free • Avatar, camera and radio"
 tbl["7a"].Position = UDim2.new(0.5238, 0, 0.09091, 0)
 tbl["7b"] = Instance.new("TextLabel", tbl["5f"])
 tbl["7b"].TextWrapped = true
@@ -860,7 +867,7 @@ tbl["7b"].FontFace = Font.new(
 tbl["7b"].TextColor3 = Color3.fromRGB(255, 255, 0)
 tbl["7b"].Size = UDim2.new(0, 109, 0, 60)
 tbl["7b"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-tbl["7b"].Text = "Delux • All local tools, free"
+tbl["7b"].Text = "Delux • Tools and effects"
 tbl["7b"].Position = UDim2.new(0.52766, 0, 0.53719, 0)
 
 local launcher, panel = tbl["1"], tbl.a

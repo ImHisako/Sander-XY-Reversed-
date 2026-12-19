@@ -16,7 +16,10 @@ const loader = read('Loader.lua').replace(
   },
 )
 
-if (files[0]?.name !== 'Main' || files.length !== 8) throw Error('Incomplete Loader.lua manifest')
+const required = ['Main', 'Intro', 'UI', 'Hub', 'Free', 'FreeRadio', 'Delux', 'ClickTeleport', 'FreeCam', 'Telekinesis']
+if (files.length !== required.length || required.some(name => !files.some(file => file.name === name))) {
+  throw Error('Incomplete Loader.lua manifest')
+}
 const bundle = [
   'local modules = {}',
   ...files.map(({ name, source }) =>

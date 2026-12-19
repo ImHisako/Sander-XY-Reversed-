@@ -9,9 +9,16 @@ local players = game:GetService("Players")
 if not players.LocalPlayer then players:GetPropertyChangedSignal("LocalPlayer"):Wait() end
 local player = players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
-if playerGui:FindFirstChild("SanderXYLauncher") or playerGui:FindFirstChild("SanderXYHub") then
+local existing = playerGui:FindFirstChild("SanderXYLauncher")
+if playerGui:FindFirstChild("SanderXYHub") then
 	warn(prefix .. " Already open. Press Left Ctrl if the window is hidden.")
 	return
+end
+if existing then
+	local title = existing:FindFirstChild("Brand", true)
+	if not existing:IsA("ScreenGui") or not existing.Enabled or not title
+		or not title:IsA("TextLabel") or title.Text ~= modules.Brand then return end
+	existing:Destroy()
 end
 
 local tbl = {}
@@ -847,7 +854,7 @@ tbl["7a"].FontFace = Font.new(
 tbl["7a"].TextColor3 = Color3.fromRGB(57, 255, 255)
 tbl["7a"].Size = UDim2.new(0, 109, 0, 60)
 tbl["7a"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-tbl["7a"].Text = "Free • Movement and teleport"
+tbl["7a"].Text = "Free • Avatar, camera and radio"
 tbl["7a"].Position = UDim2.new(0.5238, 0, 0.09091, 0)
 tbl["7b"] = Instance.new("TextLabel", tbl["5f"])
 tbl["7b"].TextWrapped = true
@@ -863,7 +870,7 @@ tbl["7b"].FontFace = Font.new(
 tbl["7b"].TextColor3 = Color3.fromRGB(255, 255, 0)
 tbl["7b"].Size = UDim2.new(0, 109, 0, 60)
 tbl["7b"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-tbl["7b"].Text = "Delux • All local tools, free"
+tbl["7b"].Text = "Delux • Tools and effects"
 tbl["7b"].Position = UDim2.new(0.52766, 0, 0.53719, 0)
 
 local launcher, panel = tbl["1"], tbl.a
@@ -1808,7 +1815,9 @@ MakeResizable(ResizeBtn, MainWindow, Vector2.new(400, 250), Vector2.new(1200, 80
 					Parent = ItemParent
 				}), {
 					AddThemeObject(SetProps(MakeElement("Label", Text, 15), {
-						Size = UDim2.new(1, -12, 1, 0),
+						Size = UDim2.new(1, -24, 1, 0),
+						TextTruncate = Enum.TextTruncate.AtEnd,
+						RichText = false,
 						Position = UDim2.new(0, 12, 0, 0),
 						Font = Enum.Font.FredokaOne,
 						Name = "Content"
@@ -2140,7 +2149,10 @@ MakeResizable(ResizeBtn, MainWindow, Vector2.new(400, 250), Vector2.new(1200, 80
 							Name = "Ico"
 						}), "TextDark"),
 						AddThemeObject(SetProps(MakeElement("Label", "Selected", 13), {
-							Size = UDim2.new(1, -40, 1, 0),
+							Size = UDim2.new(0.52, -40, 1, 0),
+							Position = UDim2.fromScale(0.48, 0),
+							TextTruncate = Enum.TextTruncate.AtEnd,
+							RichText = false,
 							Font = Enum.Font.FredokaOne,
 							Name = "Selected",
 							TextXAlignment = Enum.TextXAlignment.Right
@@ -2165,6 +2177,15 @@ MakeResizable(ResizeBtn, MainWindow, Vector2.new(400, 250), Vector2.new(1200, 80
 					DropdownContainer.CanvasSize = UDim2.new(0, 0, 0, DropdownList.AbsoluteContentSize.Y)
 				end)
 
+				local function SetOpen(open)
+					Dropdown.Toggled = open
+					DropdownFrame.F.Line.Visible = open
+					local info = TweenInfo.new(.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+					local height = open and math.min(#Dropdown.Options, MaxElements) * 28 or 0
+					TweenService:Create(DropdownFrame.F.Ico, info, {Rotation = open and 180 or 0}):Play()
+					TweenService:Create(DropdownFrame, info, {Size = UDim2.new(1, 0, 0, 38 + height)}):Play()
+				end
+
 				local function AddOptions(Options)
 					for _, Option in pairs(Options) do
 						local OptionBtn = AddThemeObject(SetProps(SetChildren(MakeElement("Button", Color3.fromRGB(40, 40, 40)), {
@@ -2182,6 +2203,7 @@ MakeResizable(ResizeBtn, MainWindow, Vector2.new(400, 250), Vector2.new(1200, 80
 						}), "Divider")
 
 						AddConnection(OptionBtn.MouseButton1Click, function()
+							SetOpen(false)
 							Dropdown:Set(Option)
 						end)
 
@@ -2202,37 +2224,23 @@ MakeResizable(ResizeBtn, MainWindow, Vector2.new(400, 250), Vector2.new(1200, 80
 				end
 
 				function Dropdown:Set(Value)
-					if not table.find(Dropdown.Options, Value) then
-						Dropdown.Value = "..."
-						DropdownFrame.F.Selected.Text = Dropdown.Value
-						for _, v in pairs(Dropdown.Buttons) do
-							TweenService:Create(v,TweenInfo.new(.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),{BackgroundTransparency = 1}):Play()
-							TweenService:Create(v.Title,TweenInfo.new(.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),{TextTransparency = 0.4}):Play()
-						end
-						return
+					local previous = Dropdown.Buttons[Dropdown.Value]
+					local selected = Dropdown.Buttons[Value]
+					local info = TweenInfo.new(.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+					if previous and previous ~= selected then
+						TweenService:Create(previous, info, {BackgroundTransparency = 1}):Play()
+						TweenService:Create(previous.Title, info, {TextTransparency = 0.4}):Play()
 					end
-
-					Dropdown.Value = Value
+					Dropdown.Value = selected and Value or "..."
 					DropdownFrame.F.Selected.Text = Dropdown.Value
-
-					for _, v in pairs(Dropdown.Buttons) do
-						TweenService:Create(v,TweenInfo.new(.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),{BackgroundTransparency = 1}):Play()
-						TweenService:Create(v.Title,TweenInfo.new(.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),{TextTransparency = 0.4}):Play()
-					end
-					TweenService:Create(Dropdown.Buttons[Value],TweenInfo.new(.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),{BackgroundTransparency = 0}):Play()
-					TweenService:Create(Dropdown.Buttons[Value].Title,TweenInfo.new(.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),{TextTransparency = 0}):Play()
+					if not selected then return end
+					TweenService:Create(selected, info, {BackgroundTransparency = 0}):Play()
+					TweenService:Create(selected.Title, info, {TextTransparency = 0}):Play()
 					return DropdownConfig.Callback(Dropdown.Value)
 				end
 
 				AddConnection(Click.MouseButton1Click, function()
-					Dropdown.Toggled = not Dropdown.Toggled
-					DropdownFrame.F.Line.Visible = Dropdown.Toggled
-					TweenService:Create(DropdownFrame.F.Ico,TweenInfo.new(.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),{Rotation = Dropdown.Toggled and 180 or 0}):Play()
-					if #Dropdown.Options > MaxElements then
-						TweenService:Create(DropdownFrame,TweenInfo.new(.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),{Size = Dropdown.Toggled and UDim2.new(1, 0, 0, 38 + (MaxElements * 28)) or UDim2.new(1, 0, 0, 38)}):Play()
-					else
-						TweenService:Create(DropdownFrame,TweenInfo.new(.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),{Size = Dropdown.Toggled and UDim2.new(1, 0, 0, DropdownList.AbsoluteContentSize.Y + 38) or UDim2.new(1, 0, 0, 38)}):Play()
-					end
+					SetOpen(not Dropdown.Toggled)
 				end)
 
 				Dropdown:Refresh(Dropdown.Options, false)
@@ -2386,7 +2394,8 @@ MakeResizable(ResizeBtn, MainWindow, Vector2.new(400, 250), Vector2.new(1200, 80
 				}), "Text")
 
 				local TextContainer = AddThemeObject(SetChildren(SetProps(MakeElement("RoundFrame", Color3.fromRGB(255, 255, 255), 0, 4), {
-					Size = UDim2.new(0, 24, 0, 24),
+					Size = UDim2.new(0.52, -12, 0, 24),
+					ClipsDescendants = true,
 					Position = UDim2.new(1, -12, 0.5, 0),
 					AnchorPoint = Vector2.new(1, 0.5)
 				}), {
@@ -2408,10 +2417,6 @@ MakeResizable(ResizeBtn, MainWindow, Vector2.new(400, 250), Vector2.new(1200, 80
 					TextContainer,
 					Click
 				}), "Second")
-
-				AddConnection(TextboxActual:GetPropertyChangedSignal("Text"), function()
-					TweenService:Create(TextContainer, TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {Size = UDim2.new(0, TextboxActual.TextBounds.X + 16, 0, 24)}):Play()
-				end)
 
 				AddConnection(TextboxActual.FocusLost, function()
 					TextboxConfig.Callback(TextboxActual.Text)
@@ -2438,6 +2443,7 @@ MakeResizable(ResizeBtn, MainWindow, Vector2.new(400, 250), Vector2.new(1200, 80
 				AddConnection(Click.MouseButton1Down, function()
 					TweenService:Create(TextboxFrame, TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {BackgroundColor3 = Color3.fromRGB(Library.Themes[Library.SelectedTheme].Second.R * 255 + 6, Library.Themes[Library.SelectedTheme].Second.G * 255 + 6, Library.Themes[Library.SelectedTheme].Second.B * 255 + 6)}):Play()
 				end)
+				return TextboxActual
 			end
 			function ElementFunction:AddColorpicker(ColorpickerConfig)
 				ColorpickerConfig = ColorpickerConfig or {}
@@ -2683,6 +2689,7 @@ modules.Hub = function(...)
 local player = game:GetService("Players").LocalPlayer
 local input = game:GetService("UserInputService")
 local modules, edition, onReturn = ...
+local registerEdition = assert(({ Free = modules.Free, Delux = modules.Delux })[edition], "Unknown edition")
 local prefix = "[" .. modules.Brand .. "]"
 local cleanup = {}
 local function onClose(callback)
@@ -2783,6 +2790,14 @@ local function movement(window)
 end
 
 local ui = modules.UI()
+local function close()
+	for i = #cleanup, 1, -1 do
+		local ok, reason = pcall(cleanup[i])
+		if not ok then warn(prefix, reason) end
+	end
+	table.clear(cleanup)
+	ui:Destroy()
+end
 local delux = edition == "Delux"
 local accent = delux and Color3.fromRGB(255, 202, 90) or Color3.fromRGB(0, 255, 255)
 ui.Themes.Default.Stroke = accent
@@ -2805,7 +2820,12 @@ local function addTool(tab, label, module)
 				return
 			end
 			local tool = module(modules.Brand)
-			onClose(function() tool:Destroy() end)
+			onClose(function()
+				local equipped = player.Character and tool.Parent == player.Character
+				local human = equipped and player.Character:FindFirstChildOfClass("Humanoid")
+				if human then human:UnequipTools() end
+				tool:Destroy()
+			end)
 			tool.Name = label
 			tool.CanBeDropped = false
 			tool.Parent = backpack
@@ -2821,18 +2841,584 @@ end
 addTool(home, "Click Teleport", modules.ClickTeleport)
 home:AddParagraph("Click Teleport", "Equip the tool and select a point on the ground to move to.")
 movement(window)
-if delux then
-	modules.Delux(modules, window, addTool, onClose)
+local ok, reason = pcall(registerEdition, modules, window, addTool, onClose)
+if not ok then
+	close()
+	error(reason, 0)
 end
 home:AddButton({ Name = "Go back to the menu.", Callback = function()
 	if not ui:IsRunning() then return end
-	for i = #cleanup, 1, -1 do
-		local ok, reason = pcall(cleanup[i])
-		if not ok then warn(prefix, reason) end
-	end
-	ui:Destroy()
+	close()
 	onReturn()
 end })
+end
+
+modules.Free = function(...)
+local modules, window, addTool, onClose = ...
+local players = game:GetService("Players")
+local player = players.LocalPlayer
+local run = game:GetService("RunService")
+
+local function tab(name)
+	return window:MakeTab({ Name = name, Icon = "rbxassetid://7734021680" })
+end
+
+local function toggle(page, name, changed)
+	return page:AddToggle({ Name = name, Default = false, Callback = changed })
+end
+
+local palette = {
+	White = Color3.fromRGB(255, 255, 255),
+	Orange = Color3.fromRGB(255, 133, 34),
+	Green = Color3.fromRGB(80, 255, 120),
+	Blue = Color3.fromRGB(60, 170, 255),
+	Purple = Color3.fromRGB(175, 95, 255),
+	Black = Color3.fromRGB(22, 21, 28),
+}
+
+local function avatar()
+	local role = tab("You")
+	local skin = tab("Skin")
+	local name, bio = "", ""
+	local rgbName, rgbBio, rainbow, hideHats = false, false, false, false
+	local tint = "Original"
+	local character, badge, title, caption, added, animate
+	local colors, accessories = {}, {}
+	local hue = palette.Blue
+
+	local function restore()
+		for part, color in pairs(colors) do
+			if part.Parent then part.Color = color end
+		end
+		for handle, transparency in pairs(accessories) do
+			if handle.Parent then handle.Transparency = transparency end
+		end
+		table.clear(colors)
+		table.clear(accessories)
+	end
+
+	local function paint()
+		if title then
+			title.TextColor3 = rgbName and hue or palette.White
+			caption.TextColor3 = rgbBio and hue or palette.Blue
+		end
+		local color = rainbow and hue or palette[tint]
+		if color then
+			for part in pairs(colors) do
+				if part.Parent == character then part.Color = color end
+			end
+		end
+	end
+
+	local function refresh()
+		if not character then return end
+		local head = character:FindFirstChild("Head")
+		if badge and (not head or badge.Parent ~= head or (name == "" and bio == "")) then
+			badge:Destroy()
+			badge, title, caption = nil, nil, nil
+		end
+		if head and (name ~= "" or bio ~= "") then
+			if not badge then
+				badge = Instance.new("BillboardGui")
+				badge.Name = "SanderXYRoleplay"
+				badge.Size = UDim2.new(0, 265, 0, 56)
+				badge.StudsOffset = Vector3.new(0, 3.2, 0)
+				badge.MaxDistance = 100
+				badge.Adornee = head
+				badge.Parent = head
+				local function line(key, size, offset)
+					local label = Instance.new("TextLabel")
+					label.Name = key
+					label.Size = UDim2.new(1, 0, 0, size)
+					label.Position = UDim2.new(0, 0, 0, offset)
+					label.BackgroundTransparency = 1
+					label.Font = Enum.Font.GothamBold
+					label.TextStrokeTransparency = 0.3
+					label.TextScaled = true
+					label.RichText = false
+					label.Parent = badge
+					return label
+				end
+				title = line("RoleName", 25, 0)
+				caption = line("RoleBio", 18, 30)
+			end
+			title.Text = name ~= "" and name or player.DisplayName
+			caption.Text = bio
+		end
+		restore()
+		if rainbow or palette[tint] or hideHats then
+			for _, part in ipairs(character:GetChildren()) do
+				if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" and (rainbow or palette[tint]) then
+					colors[part] = part.Color
+				elseif hideHats and part:IsA("Accessory") then
+					local handle = part:FindFirstChild("Handle")
+					if handle and handle:IsA("BasePart") then
+						accessories[handle] = handle.Transparency
+						handle.Transparency = 1
+					end
+				end
+			end
+		end
+		paint()
+		local active = rainbow or (badge and (rgbName or rgbBio))
+		if active and not animate then
+			local elapsed = 0
+			animate = run.Heartbeat:Connect(function(dt)
+				elapsed += dt
+				if elapsed < 0.05 then return end
+				elapsed = 0
+				hue = Color3.fromHSV(os.clock() % 6 / 6, 0.85, 1)
+				paint()
+			end)
+		elseif not active and animate then
+			animate:Disconnect()
+			animate = nil
+		end
+	end
+
+	local function attach(nextCharacter)
+		if added then added:Disconnect() end
+		restore()
+		if badge then badge:Destroy() end
+		badge, title, caption = nil, nil, nil
+		character = nextCharacter
+		if character then
+			added = character.ChildAdded:Connect(function(child)
+				if child:IsA("BasePart") or child:IsA("Accessory") then refresh() end
+			end)
+			refresh()
+		end
+	end
+	local respawn = player.CharacterAdded:Connect(attach)
+	onClose(function()
+		respawn:Disconnect()
+		if animate then animate:Disconnect() end
+		attach(nil)
+	end)
+	attach(player.Character)
+
+	local function text(value, limit)
+		local clean = value:gsub("%c", " "):match("^%s*(.-)%s*$")
+		local boundary = utf8.offset(clean, limit + 1)
+		return boundary and clean:sub(1, boundary - 1) or clean
+	end
+
+	role:AddParagraph("Local roleplay card", "Your name and bio appear above your avatar on this device only. Leave both blank to hide the card.")
+	local nameBox = role:AddTextbox({ Name = "Roleplay Name", Callback = function(value)
+		name = text(value, 28)
+		refresh()
+	end })
+	local bioBox = role:AddTextbox({ Name = "Roleplay Bio", Callback = function(value)
+		bio = text(value, 64)
+		refresh()
+	end })
+	local preset = role:AddDropdown({
+		Name = "Custom Name", Options = { modules.Brand, "HACKER", "DARK WEB", "2026", "1x1x1x1", "OWNER" },
+		Callback = function(value)
+			nameBox.Text = value
+			name = value
+			refresh()
+		end,
+	})
+	local nameToggle = toggle(role, "RGB Name", function(value) rgbName = value refresh() end)
+	local bioToggle = toggle(role, "RGB Bio", function(value) rgbBio = value refresh() end)
+	role:AddButton({ Name = "Clear roleplay card", Callback = function()
+		name, bio = "", ""
+		nameBox.Text, bioBox.Text = "", ""
+		preset:Set("")
+		nameToggle:Set(false)
+		bioToggle:Set(false)
+		refresh()
+	end })
+
+	skin:AddParagraph("Avatar preview", "Try colors on your character locally. Rainbow Skin temporarily overrides the selected color.")
+	local picker = skin:AddDropdown({
+		Name = "Body Color", Default = "Original",
+		Options = { "Original", "White", "Orange", "Green", "Blue", "Purple", "Black" },
+		Callback = function(value) tint = value refresh() end,
+	})
+	local rain = toggle(skin, "Rainbow Skin", function(value) rainbow = value refresh() end)
+	local hats = toggle(skin, "Hide Accessories", function(value) hideHats = value refresh() end)
+	skin:AddButton({ Name = "Reset appearance", Callback = function()
+		rain:Set(false)
+		hats:Set(false)
+		picker:Set("Original")
+	end })
+end
+
+local function effects()
+	local page = tab("Fun")
+	local smoke, glow, fire, trail, cycle = false, false, "Off", "Off", false
+	local objects = {}
+	local function clear()
+		for _, object in ipairs(objects) do object:Destroy() end
+		table.clear(objects)
+	end
+	local function apply()
+		clear()
+		local character = player.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		if not root then return end
+		local function effect(class)
+			local object = Instance.new(class)
+			table.insert(objects, object)
+			object.Parent = root
+			return object
+		end
+		if smoke then
+			local mist = effect("Smoke")
+			mist.Size = 4
+			mist.Opacity = 0.3
+			mist.RiseVelocity = 3
+		end
+		if glow then
+			local sparkles = effect("Sparkles")
+			sparkles.SparkleColor = palette.Green
+			local light = effect("PointLight")
+			light.Color = palette.Green
+			light.Range = 9
+			light.Brightness = 1.6
+		end
+		if fire ~= "Off" or cycle then
+			local flame = effect("Fire")
+			flame.Color = palette[fire] or palette.Orange
+			flame.SecondaryColor = flame.Color
+			flame.Size, flame.Heat = 4, 3
+			objects.flame = flame
+		end
+		if trail ~= "Off" then
+			local top, bottom = effect("Attachment"), effect("Attachment")
+			top.Position, bottom.Position = Vector3.new(0, 1, 0), Vector3.new(0, -1, 0)
+			local streak = effect("Trail")
+			streak.Attachment0, streak.Attachment1 = top, bottom
+			streak.Lifetime = 0.6
+			streak.Transparency = NumberSequence.new(0.1, 1)
+			local first = trail == "Fire" and palette.Orange or palette.Blue
+			local last = trail == "Blue Lights" and palette.White or palette.Purple
+			streak.Color = ColorSequence.new(first, last)
+		end
+	end
+
+	local animation
+	local respawnActive = true
+	local respawn = player.CharacterAdded:Connect(function(character)
+		if character:WaitForChild("HumanoidRootPart", 10) and character == player.Character and respawnActive then apply() end
+	end)
+	onClose(function()
+		respawnActive = false
+		respawn:Disconnect()
+		if animation then animation:Disconnect() end
+		clear()
+	end)
+	page:AddParagraph("Avatar effects", "These local effects follow your character and return after respawn.")
+	local firePicker = page:AddDropdown({
+		Name = "Fire Effect", Default = "Off",
+		Options = { "Off", "White", "Orange", "Green", "Blue", "Purple", "Black" },
+		Callback = function(value) fire = value apply() end,
+	})
+	local fireLoop = toggle(page, "Loop Fire Effects", function(value)
+		cycle = value
+		if animation then animation:Disconnect() animation = nil end
+		apply()
+		if cycle then
+			local elapsed = 0
+			animation = run.Heartbeat:Connect(function(dt)
+				elapsed += dt
+				if elapsed < 0.06 then return end
+				elapsed = 0
+				local flame = objects.flame
+				if flame and flame.Parent then
+					local color = Color3.fromHSV(os.clock() % 5 / 5, 0.9, 1)
+					flame.Color, flame.SecondaryColor = color, color
+				end
+			end)
+		end
+	end)
+	local trailPicker = page:AddDropdown({
+		Name = "Trails", Default = "Off", Options = { "Off", "Color", "Fire", "Blue Lights" },
+		Callback = function(value) trail = value apply() end,
+	})
+	local mist = toggle(page, "Smoke Avatar", function(value) smoke = value apply() end)
+	local radiation = toggle(page, "Radioactive Avatar", function(value) glow = value apply() end)
+	page:AddButton({ Name = "Clear effects", Callback = function()
+		fireLoop:Set(false)
+		firePicker:Set("Off")
+		trailPicker:Set("Off")
+		mist:Set(false)
+		radiation:Set(false)
+	end })
+end
+
+local function view()
+	local page = tab("People")
+	page:AddParagraph("Local camera", "Use the normal camera to view a player. Unequip FreeCam before switching views.")
+	local status = page:AddLabel("Viewing yourself")
+	local watching, subject, previous, removing
+	local camera = workspace.CurrentCamera
+	local originalFov, slider, syncing
+	local function stopWatching()
+		if removing then removing:Disconnect() end
+		if subject and camera and camera.Parent and camera.CameraSubject == subject then
+			local character = player.Character
+			local own = character and character:FindFirstChildOfClass("Humanoid")
+			local target = previous and previous.Parent and previous or own
+			if target then camera.CameraSubject = target end
+		end
+		watching, subject, previous, removing = nil, nil, nil, nil
+		status:Set("Viewing yourself")
+	end
+	local function restoreView()
+		stopWatching()
+		if originalFov and camera and camera.Parent then camera.FieldOfView = originalFov end
+		originalFov = nil
+		camera = workspace.CurrentCamera
+		if slider and camera then
+			syncing = true
+			slider:Set(camera.FieldOfView)
+			syncing = false
+		end
+	end
+	local function getCamera()
+		if camera ~= workspace.CurrentCamera then restoreView() end
+		if not camera or camera.CameraType == Enum.CameraType.Scriptable then
+			status:Set("Switch to the normal camera first")
+			return nil
+		end
+		return camera
+	end
+	local function step(delta)
+		if not getCamera() then return end
+		local available = {}
+		for _, other in ipairs(players:GetPlayers()) do
+			local character = other.Character
+			local human = character and character:FindFirstChildOfClass("Humanoid")
+			if other ~= player and human and human.Health > 0 then
+				table.insert(available, other)
+			end
+		end
+		if #available == 0 then
+			stopWatching()
+			status:Set("No other players available")
+			return
+		end
+		local index = table.find(available, watching) or (delta > 0 and 0 or 1)
+		if removing then removing:Disconnect() end
+		watching = available[(index - 1 + delta) % #available + 1]
+		if not subject then previous = camera.CameraSubject end
+		subject = watching.Character:FindFirstChildOfClass("Humanoid")
+		removing = watching.CharacterRemoving:Connect(stopWatching)
+		camera.CameraSubject = subject
+		status:Set("Viewing " .. watching.DisplayName)
+	end
+	page:AddButton({ Name = "Previous player", Callback = function() step(-1) end })
+	page:AddButton({ Name = "Next player", Callback = function() step(1) end })
+	slider = page:AddSlider({
+		Name = "Field of View", Default = camera and camera.FieldOfView or 70, Min = 1, Max = 120, Increment = 1,
+		Callback = function(value)
+			if not slider or syncing or not getCamera() then return end
+			originalFov = originalFov or camera.FieldOfView
+			camera.FieldOfView = value
+		end,
+	})
+	page:AddButton({ Name = "Reset view", Callback = restoreView })
+	local leaving = players.PlayerRemoving:Connect(function(other)
+		if other == watching then stopWatching() end
+	end)
+	local respawn = player.CharacterAdded:Connect(stopWatching)
+	onClose(function()
+		leaving:Disconnect()
+		respawn:Disconnect()
+		restoreView()
+	end)
+end
+
+avatar()
+effects()
+local tools = tab("Tools")
+tools:AddParagraph("FreeCam", "Equip to fly the camera with WASD. Use Q/E to move down or up and the mouse wheel to zoom.")
+addTool(tools, "FreeCam", modules.FreeCam)
+tools:AddParagraph("Telekinesis", "Equip and hold to move a local orb. Unequip to remove it.")
+addTool(tools, "Telekinesis", modules.Telekinesis)
+view()
+modules.FreeRadio(tab("Radio"), onClose)
+end
+
+modules.FreeRadio = function(...)
+local page, onClose = ...
+local service = game:GetService("SoundService")
+local playlists = {
+	{
+		name = "Polish Songs",
+		tracks = {
+			{ "Fligru & Witti - DOSC", "135675751098770" },
+			{ "Gaz gaz gaz policja goni nas", "103722026186207" },
+			{ "Pryzmat", "123512437650780" },
+			{ "Vivalavida", "138146600644510" },
+			{ "Sobel - Kochasz?", "118956178693000" },
+			{ "Boks stop btkey Vixa", "85182733163715" },
+			{ "Ty i Ja Vixa", "100100513266930" },
+			{ "Nie widzisz mnie", "101911861939400" },
+			{ "Verba", "121150743044940" },
+			{ "Ostatnia nocka", "97830350531476" },
+			{ "Odgadnij moje sny", "132664527096990" },
+			{ "Nie daj zyciu sie", "91497324146586" },
+			{ "BEJBE", "92255134063806" },
+			{ "Czarne Oczy", "123732222551250" },
+			{ "Egzotyczne Dziwki", "109451104937827" },
+			{ "Dotyk", "80283262789278" },
+			{ "Akcent - Gwiazda (Hardstyle)", "112936707379500" },
+			{ "Deszcz Pieniedzy", "110741134957700" },
+			{ "Ale zanim pojde", "107903472079420" },
+			{ "Katowice Noca", "122149674775330" },
+			{ "W snach", "91762328956311" },
+			{ "Posluchaj mala", "9325768029246400" },
+			{ "Patolove", "102336373420024" },
+			{ "Szon Lover", "71036945862923" },
+			{ "Czinklaczento", "120116907663610" },
+			{ "Z toba", "135169286737601" },
+			{ "BFF", "133187958926560" },
+			{ "Tu cie mam", "137277734586950" },
+			{ "Afterparty", "124345798028280" },
+			{ "Wygryw anthem", "84327073725789" },
+			{ "Piwko nie mozna - Show", "119274127658070" },
+			{ "Ile czasu nam", "75919534503419" },
+			{ "1dayinla", "98026976351792" },
+			{ "Nie musze pamietac", "86946303530939" },
+			{ "Zabieram cie na chate", "106670515208405" },
+		},
+	},
+	{
+		name = "Phonk Songs",
+		tracks = {
+			{ "Hollywood", "81495562539173" },
+			{ "Loud Phonk", "16190756998" },
+			{ "Scary Phonk", "13530437708" },
+			{ "Flex Phonk", "103965834613926" },
+			{ "67 Phonk", "112214814544630" },
+			{ "Winter Phonk", "137723036891450" },
+			{ "Crystal Phonk", "132367259509030" },
+			{ "Edit Phonk", "115491312021930" },
+			{ "Chwyku Phonk", "80796352391107" },
+			{ "Hell Phonk", "125106989226648" },
+			{ "Alvoeado Sinistra Phonk", "116440470492600" },
+			{ "Metamorphosis Phonk", "15689451063" },
+			{ "In Ohio Phonk", "13530438676" },
+			{ "Porsche Phonk", "71704299912964" },
+			{ "Ritual Phonk", "115175275895590" },
+			{ "City Lights Phonk", "130020237868400" },
+			{ "F40 Phonk", "106487735936050" },
+		},
+	},
+	{
+		name = "Boombox",
+		tracks = {
+			{ "PLAYBOI CARTTI - JUMPIN", "136089291723510" },
+			{ "Phonk", "17422173467" },
+			{ "Dreaming", "92770692696583" },
+			{ "Poland", "89446012745308" },
+			{ "Life Styl3", "106431836746309" },
+			{ "Porsche?", "6789012345" },
+			{ "Pushing Forward", "134037306729704" },
+			{ "Universe", "118888943008373" },
+			{ "Funk Festa", "103409297553965" },
+			{ "Goofy Phonk", "105832154444494" },
+		},
+	},
+}
+
+local sound, chosen, title
+local volume, loop = 0.35, false
+local pickers = {}
+page:AddParagraph("Local radio", "Select a track or enter an audio ID, then press Play. Only audio available in this experience can play.")
+local status = page:AddLabel("Select a track")
+
+local function selectTrack(id, name, source)
+	for _, picker in ipairs(pickers) do
+		if picker ~= source and picker.Value ~= "..." then picker:Set("") end
+	end
+	chosen, title = id, name
+	status:Set(id and "Selected • " .. name or "Enter a valid audio ID")
+end
+
+local input = page:AddTextbox({ Name = "Music ID", Callback = function(value)
+	local id = value:match("^%s*(%d+)%s*$")
+	if id and (#id > 19 or not id:find("[1-9]")) then id = nil end
+	if id ~= chosen then selectTrack(id, id) end
+end })
+
+for _, playlist in ipairs(playlists) do
+	local titles, ids = {}, {}
+	for _, track in ipairs(playlist.tracks) do
+		table.insert(titles, track[1])
+		ids[track[1]] = track[2]
+	end
+	local picker
+	picker = page:AddDropdown({
+		Name = playlist.name, Options = titles,
+		Callback = function(name)
+			input.Text = ids[name]
+			selectTrack(ids[name], name, picker)
+		end,
+	})
+	table.insert(pickers, picker)
+end
+
+local function stop()
+	if not sound then return end
+	local previous = sound
+	sound = nil
+	previous:Destroy()
+end
+onClose(stop)
+
+page:AddButton({ Name = "Play", Callback = function()
+	if not chosen then
+		status:Set("Select a track or enter an audio ID")
+		return
+	end
+	stop()
+	local current = Instance.new("Sound")
+	sound = current
+	local playing = title
+	current.Name = "SanderXYRadio"
+	current.Volume = volume
+	current.Looped = loop
+	status:Set("Loading • " .. playing)
+	local function loaded()
+		if sound == current then status:Set("Playing • " .. playing) end
+	end
+	current.Loaded:Connect(loaded)
+	current.Ended:Connect(function()
+		if sound ~= current then return end
+		stop()
+		status:Set("Finished • " .. playing)
+	end)
+	current.SoundId = "rbxassetid://" .. chosen
+	current.Parent = service
+	current:Play()
+	if current.IsLoaded then loaded() end
+	task.delay(12, function()
+		if sound == current and not current.IsLoaded then
+			stop()
+			status:Set("Audio unavailable in this experience")
+		end
+	end)
+end })
+page:AddButton({ Name = "Stop", Callback = function()
+	stop()
+	status:Set("Stopped")
+end })
+page:AddToggle({ Name = "Loop", Default = false, Callback = function(value)
+	loop = value
+	if sound then sound.Looped = loop end
+end })
+page:AddSlider({
+	Name = "Volume", Min = 0, Max = 100, Increment = 1, Default = 35, ValueName = "%",
+	Callback = function(value)
+		volume = value / 100
+		if sound then sound.Volume = volume end
+	end,
+})
 end
 
 modules.Delux = function(...)

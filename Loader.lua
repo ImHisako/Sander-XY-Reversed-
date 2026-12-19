@@ -2,10 +2,12 @@ local encoding = game:GetService("EncodingService")
 local base = "https://raw.githubusercontent.com/ImHisako/Sander-XY-Reversed-/main/Cracked%20Version/"
 
 local files = {
-	{ "Main", "main.lua", "8c47c7bbb06ce3179cdd8a109a609098f0e8843526c46c6d756214ffbed29121" },
+	{ "Main", "main.lua", "c4ff27090e568aea9a886c69d40def55ff3b958a9dd7b11a485f23b857256538" },
 	{ "Intro", "SanderXYINTRO.lua", "486a119f6f67c6c4b58429ac025ce86f236271101d6379ecd978b6cfd16f95d2" },
-	{ "UI", "SanderXYUI.lua", "aa18d3e74978a11fe8739da0d0d2f533498e07519319a07f9d87af65317c193d" },
-	{ "Hub", "etghrltiojktvipdasdfsdfsd.lua", "8ad0e6235a5b2d82e13f489543ad0693436c6a8849961eab5da3c8e0e0365d75" },
+	{ "UI", "SanderXYUI.lua", "ec7eb8e990287e386cc8575d61b20dc14d61fab0b03e83c232566db217c3d82a" },
+	{ "Hub", "Hub.lua", "290cb8e2d09aa201fa1a8b2bd380671ce251a76c450100069f23d335bf5205f1" },
+	{ "Free", "etghrltiojktvipdasdfsdfsd.lua", "97aba70f461fe4684e167c8ef88ea16c4bf4e74f8076d6d7ba96ffc44eeedf95" },
+	{ "FreeRadio", "FreeRadio.lua", "eb2ad2a45df09d76e6291281da8f9d94b7f8d853624ce8139fa793a1a65ae7a0" },
 	{ "Delux", "main11.lua", "61d19c12aa3b5d57a914617d6ad1d545d732fbb7653730a2586d3098edff2e9a" },
 	{ "ClickTeleport", "Click Teleport.lua", "9dd67f3cc053fb7d019f3d2453c766a3e31e5dd7b878fa7cc0efe925eb0bdc4a" },
 	{ "FreeCam", "FreeCamBySanderDev.lua", "f707e04e886b5bb85252cda2eb625fa91683135f2f56b9d941aa7224455faea1" },
