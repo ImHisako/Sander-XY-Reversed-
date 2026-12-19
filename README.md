@@ -2,7 +2,15 @@
 
 **Delux is unlocked for everyone in this build.** The original user ID check and the code that could freeze or crash the client have been removed.
 
-Open **[SanderXY.lua](SanderXY.lua)** in Potassium and run it. Choose **Run Delux** or **Run Free**. The standalone script includes all eight modules and starts without GitHub.
+## Quick start
+
+Copy this loadstring into your **Executor** and run it. Choose **Run Delux** or **Run Free** when the launcher opens.
+
+```lua
+loadstring(game:HttpGet("https://raw.githubusercontent.com/ImHisako/Sander-XY-Reversed-/main/SanderXY.lua"))()
+```
+
+Each run fetches the latest [SanderXY.lua](SanderXY.lua) from `main`. To use a fixed copy offline, save the file and open it directly in your Executor. It includes all eight modules.
 
 Use **Settings → Go back to the menu.** to change editions. **Left Ctrl** or the button at the top reopens a hidden window.
 
@@ -38,9 +46,9 @@ Both entry points call `Main` with the same eight modules. [SanderXY.lua](Sander
 
 The [archive](Cracked%20Version/Archive/) preserves earlier Free, Delux and Telekinesis sources as text for comparison. These files contain external code links. Do not execute them. Neither entry point runs the archive, the ScriptBlox analytics client or the original server actions against other players.
 
-## GitHub version
+## Modular GitHub loader
 
-After publishing the project to `ImHisako/Sander-XY-Reversed-` on `main`, open **[Loader.lua](Loader.lua)** in Potassium to load the modules from GitHub. Keep the folder name `Cracked Version` and the filenames unchanged. Run only one of the two entry points.
+To download and verify each module separately, open **[Loader.lua](Loader.lua)** in your Executor. Run only one entry point per session.
 
 The loader requires HTTP access, Luau compilation and SHA-256 support in EncodingService. It stops before launching if a module is missing, has changed or fails to compile. If the repository is private or unavailable, use `SanderXY.lua`.
 
@@ -57,4 +65,6 @@ The first command rebuilds the standalone script and refreshes the eight hashes 
 
 ## Credits
 
-The original interface credits SanderDev. The unused ScriptBlox analytics client credits depso (depthso).
+- **Reverse engineered by [ImHisako](https://github.com/ImHisako)**
+- **Original interface** by SanderDev
+- **ScriptBlox analytics client** by depso (depthso). This build does not run it.
