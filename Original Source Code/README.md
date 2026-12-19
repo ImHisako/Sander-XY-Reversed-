@@ -4,4 +4,15 @@ This folder is a partial snapshot for source comparison. The [standalone build](
 
 Ten files are preserved byte for byte, including the original interface, intro, tools and supporting libraries. The original FreeCam file ends mid-function. The analytics client can contact an external service. Treat these files as references.
 
-[main.lua.txt](main.lua.txt) preserves the launcher interface with the remote analytics call and the two remote launch handlers removed. The public snapshot omits the original executable launcher, the Free and Delux scripts with actions targeting other players, and the user ID check that could freeze the client.
+## Source listings
+
+These four text files are for review only. Each listing shows the original line numbers and marks omitted lines or ranges in brackets. The SHA-256 value in each header identifies the original Lua file before formatting and omissions.
+
+| Listing | Contents |
+| --- | --- |
+| [main.lua.txt](main.lua.txt) | Launcher interface and navigation, with the remote analytics and launch handlers omitted. |
+| [etghrltiojktvipdasdfsdfsd.lua.txt](etghrltiojktvipdasdfsdfsd.lua.txt) | Free edition interface, settings and local controls. |
+| [main11.lua.txt](main11.lua.txt) | Delux edition interface, settings and local controls. |
+| [asdsadasdasdasd.lua.txt](asdsadasdasdasd.lua.txt) | Original access check, with account identifiers, personal notes and the client-freezing routine omitted. |
+
+The Free and Delux listings exclude external script downloads, server calls, simulated interactions and sections that disrupt other players or contain explicit animations. Neither edition depends on these listings.

@@ -1,0 +1,3704 @@
+Source reference | etghrltiojktvipdasdfsdfsd.lua
+Original SHA-256 | cfa980b87bc8de2f1493379838675abb691a4bb65434d903e5bccad98c9e285f
+Original lines   | 5957
+Numbered excerpts for review only. Brackets mark omitted material.
+
+0001 | local players = game:GetService("Players")
+0002 | local starterGui = game:GetService("StarterGui")
+0003 | local workspaceService = game:GetService("Workspace")
+0004 | local replicatedStorage = game:GetService("ReplicatedStorage")
+0005 | local runService = game:GetService("RunService")
+0006 | local virtualInputManager = game:GetService("VirtualInputManager")
+0007 | local userInputService = game:GetService("UserInputService")
+0008 | local tweenService = game:GetService("TweenService")
+0009 | local coreGui = game:GetService("CoreGui")
+0010 | local floor = math.floor
+0011 | local random = math.random
+0012 | local remove = table.remove
+0013 | local char = string.char
+0014 | local v1 = 0
+0015 | local v2 = 2
+0016 | local v3 = {}
+0017 | local v4 = {}
+0018 |
+0019 | for i = 1, 256 do
+0020 |   v4[i] = i
+0021 | end
+0022 |
+0023 | repeat
+0024 |   local v5 = remove(v4, (random(1, #v4)))
+0025 |   v3[v5] = char(v5 - 1)
+0026 | until #v4 == 0
+0027 |
+0028 | local v6 = {}
+0029 |
+0030 | local function getRemoved()
+0031 |   if #v6 == 0 then
+0032 |     v1 = (v1 * 141 + 3810005108461) % 35184372088832
+0033 |
+0034 |     repeat
+0035 |       v2 = v2 * 27 % 257
+0036 |     until v2 ~= 1
+0037 |
+0038 |     local v7 = v2 % 32
+0039 |     local v8 = floor(v1 / 2 ^ (13 - (v2 - v7) / 32)) % 4294967296 / 2 ^ v7
+0040 |     local v9 = floor(v8 % 1 * 4294967296) + floor(v8)
+0041 |     local v10 = v9 % 65536
+0042 |     local v11 = (v9 - v10) / 65536
+0043 |     local v12 = v10 % 256
+0044 |     local v13 = v11 % 256
+0045 |
+0046 |     v6 = { v12, (v10 - v12) / 256, v13, (v11 - v13) / 256 }
+0047 |   end
+0048 |
+0049 |   return table.remove(v6)
+0050 | end
+0051 |
+0052 | local index = {}
+0053 | local v14 = setmetatable({}, { __index = index, __metatable = nil })
+0054 |
+0055 | local function f1(p1, key)
+0056 |   if not index[key] then
+0057 |     v6 = {}
+0058 |     v1 = key % 35184372088832
+0059 |     v2 = key % 255 + 2
+0060 |     local length = string.len(p1)
+0061 |     index[key] = ""
+0062 |     local v15 = 140
+0063 |
+0064 |     for j = 1, length do
+0065 |       v15 = (string.byte(p1, j) + getRemoved() + v15) % 256
+0066 |       index[key] = index[key] .. v3[v15 + 1]
+0067 |     end
+0068 |   end
+0069 |
+0070 |   return key
+0071 | end
+0072 |
+[73-92 omitted] External startup scripts and server-side profile changes
+0093 |       findFirstChild3, findFirstChild4, instance, getChildren, f6, f7, waitForChild2, f8, f9,
+0094 |       fireServer, findFirstChild5, findFirstChild6, f10, f11, f12, fireServer2, invokeServer,
+0095 |       findFirstChild7, fireServer3, invokeServer2, sanderXYUI, findFirstChild8, value, connect,
+0096 |       value2, connect2, value3, v16, applyEmmiter, v17, v18, value4, applyEmmiter2, v19,
+0097 |       localPlayer, runService2, list, localPlayer2, value5, v20, value6, v21, value7,
+0098 |       localPlayer3, value8, v22, v23, cframe, v24, waitForChild3, waitForChild4, list2,
+0099 |       localPlayer4, object, value9, v25, v26, v27, cframe2, v28, findFirstChild9, localPlayer5,
+0100 |       value10, getChildren2, instance2, f13, getChildren3, v29, v30, v31, v32, localPlayer6,
+0101 |       value11, icon, findFirstChild10, v33, v34, v35, value12, v36, f14, remotes, value13,
+0102 |       value14, value15, value16, value17, localPlayer7, v37, v38, v39, instance3, key2, f15,
+0103 |       v40, list3, listAddDropdown, value18, v41, v42, value19, findFirstChild11, localPlayer8,
+0104 |       currentCamera, value20, live, v43, v44, connect3, f16, value21, value22, v45,
+0105 |       currentCamera2, localPlayer9, value23, value24, value25, list4, list5, list6, map, f17,
+0106 |       players2, replicatedStorage2, localPlayer10, value26, f18, getChildren4, localPlayer11,
+0107 |       v46, f19, fireServer4, f20, players3
+0108 |
+0109 | if game.placeId == 4924922222 then
+0110 | [omitted] External script loading
+0111 | [omitted] External script loading
+0112 |   )()
+0113 |   local window = sanderXYUI:MakeWindow({
+0114 |     Name = "Title of the library",
+0115 |     HidePremium = false,
+0116 |     SaveConfig = true,
+0117 |     IntroEnabled = false,
+0118 |     ConfigFolder = "OrionTest",
+0119 |   })
+0120 |
+0121 |   Tab = window:MakeTab({
+0122 |     Name = "「 Information 」",
+0123 |     Icon = "rbxassetid://7734021680",
+0124 |     PremiumOnly = false,
+0125 |   })
+0126 |   Tab:AddParagraph(
+0127 |     "😎 Sander XY Normal ☀️", "Hi, I'm SanderDev and thank you for using my project."
+0128 |   )
+0129 |   Tab:AddParagraph(" Version! ", " ☀️ V2 Summer! ☀️")
+0130 |   Tab:AddParagraph("Sander XY Update Changelog", "----------------------------")
+0131 |   Tab:AddParagraph(
+0132 |     "Added ",
+0133 |     "+ Added Carnival Tab | + Added Balloon Aimbot | + Added Trails System | Trails for Local Player | Target Trails | Annoying Props | • Added Auto Hazard Lights | • Added Auto Head Lights | • Added Auto Suspension"
+0134 |   )
+0135 |   Tab:AddParagraph(
+0136 |     "Information ",
+0137 |     "Trails - Make props follow your character | Target Trails - Make props follow selected player | Annoying Props all - Props follow every player | WARNING: Do not use during Summer Carnival (only annoying props all)"
+0138 |   )
+0139 |   Tab:AddParagraph(
+0140 |     "Teleports ",
+0141 |     "+ Added House Teleport | Estate Teleport | Land Teleport | Motel Teleport | Apartment Teleport | Landmark Teleport"
+0142 |   )
+0143 |   Tab:AddParagraph(
+0144 |     "Updated ",
+0145 |     "+ Moved RP/Bio Name section to You tab | + Added Anti Sit | + Reworked Player List System | Auto updates | Better synchronization & performance"
+0146 |   )
+0147 |   Tab:AddParagraph(
+0148 |     "Fixed ",
+0149 |     "+ Fixed Loop Custom Body | + Fixed Bring Couch | + Fixed ESP | Player Skeleton | Player Name | Player Health | Red ESP | + Fixed Skin System | • Fixed Flip Vehicle | • Fixed Auto Wheel Texture"
+0150 |   )
+0151 |   Tab:AddParagraph(
+0152 |     "Removed ",
+0153 |     "- Removed Nazi Cat Logo | - Removed Aura from all items | - Removed Drawing Gun | - Removed outdated features"
+0154 |   )
+0155 |   Tab:AddParagraph(
+0156 |     "Optimization ",
+0157 |     "+ Added Script Loader Panel | + Updated loading screen design | + Optimized entire script for better performance"
+0158 |   )
+0159 |   Tab:AddButton({
+0160 |     Name = "Roblox Account",
+0161 |     Callback = function() setclipboard("https://www.roblox.com/pl/users/3016844381/profile") end,
+0162 |   })
+0163 |   Tab:AddButton({
+0164 |     Name = "Roblox Group",
+0165 |     Callback = function()
+0166 |       setclipboard("https://www.roblox.com/pl/communities/35289663/Sander-X-Team#!/about")
+0167 |     end,
+0168 |   })
+0169 |   Tab = window:MakeTab({
+0170 |     Name = "「 Carnival 」",
+0171 |     Icon = "rbxassetid://7734021680",
+0172 |     PremiumOnly = false,
+0173 |   })
+0174 |
+0175 |   Players = players
+0176 |   RunService = runService
+0177 |   player = Players.LocalPlayer
+0178 |   camera = workspace.CurrentCamera
+0179 |   enabled = true
+0180 |   smooth = 0.7
+0181 |   target = nil
+0182 |
+0183 |   function getBalloons()
+0184 |     b = {}
+0185 |     f = workspace:FindFirstChild("SummerCarnival")
+0186 |
+0187 |     if f then
+0188 |       f = f:FindFirstChild("Map")
+0189 |     end
+0190 |
+0191 |     if f then
+0192 |       f = f:FindFirstChild("Attractions")
+0193 |     end
+0194 |
+0195 |     if f then
+0196 |       f = f:FindFirstChild("BalloonPop")
+0197 |     end
+0198 |
+0199 |     if f then
+0200 |       f = f:FindFirstChild("Balloons")
+0201 |     end
+0202 |
+0203 |     if not f then
+0204 |       return b
+0205 |     end
+0206 |
+0207 |     for _, value27 in pairs(f:GetChildren()) do
+0208 |       p = value27:IsA("Model")
+0209 |           and (value27:FindFirstChild("PrimaryPart")
+0210 |             or value27:FindFirstChild("HumanoidRootPart")
+0211 |             or value27:FindFirstChildOfClass("BasePart"))
+0212 |         or value27:IsA("BasePart") and value27
+0213 |
+0214 |       if p and p.Parent then
+0215 |         table.insert(b, { model = value27, part = p })
+0216 |       end
+0217 |     end
+0218 |
+0219 |     return b
+0220 |   end
+0221 |
+0222 |   function getClosest()
+0223 |     all = getBalloons()
+0224 |
+0225 |     if #all == 0 then
+0226 |       return nil
+0227 |     end
+0228 |
+0229 |     best = nil
+0230 |     bestDist = math.huge
+0231 |     pos = camera.CFrame.Position
+0232 |
+0233 |     for _, value28 in pairs(all) do
+0234 |       if value28.part and value28.part.Parent then
+0235 |         dist = (value28.part.Position - pos).Magnitude
+0236 |
+0237 |         if dist < bestDist then
+0238 |           bestDist = dist
+0239 |           best = value28
+0240 |         end
+0241 |       end
+0242 |     end
+0243 |
+0244 |     return best
+0245 |   end
+0246 |
+0247 |   function alive()
+0248 |     c = player.Character
+0249 |
+0250 |     if not c then
+0251 |       return false
+0252 |     end
+0253 |
+0254 |     h = c:FindFirstChild("Humanoid")
+0255 |     return h and h.Health > 0
+0256 |   end
+0257 |
+0258 |   function getBalloonCount()
+0259 |     all = getBalloons()
+0260 |     return #all
+0261 |   end
+0262 |
+0263 |   function switchTarget()
+0264 |     target = getClosest()
+0265 |   end
+0266 |
+0267 |   function isAimbotActive()
+0268 |     return enabled
+0269 |   end
+0270 |
+0271 |   RunService.RenderStepped:Connect(function()
+0272 |     if not enabled or not alive() then
+0273 |       return
+0274 |     end
+0275 |
+0276 |     if target and (not target.part or not target.part.Parent) then
+0277 |       target = getClosest()
+0278 |     end
+0279 |
+0280 |     if not target then
+0281 |       target = getClosest()
+0282 |     end
+0283 |
+0284 |     if target and target.part and target.part.Parent then
+0285 |       camera.CFrame = camera.CFrame:Lerp(
+0286 |         CFrame.new(camera.CFrame.Position, target.part.Position), smooth
+0287 |       )
+0288 |     end
+0289 |   end)
+0290 |
+0291 |   Tab:AddToggle({
+0292 |     Name = "「 Balloon Aimbot 」",
+0293 |     Default = nil,
+0294 |     Callback = function(value29)
+0295 |       enabled = value29
+0296 |
+0297 |       if not value29 then
+0298 |         target = nil
+0299 |       end
+0300 |     end,
+0301 |   })
+0302 |   Tab = window:MakeTab({
+0303 |     Name = "「 You 」",
+0304 |     Icon = "rbxassetid://7734021680",
+0305 |     PremiumOnly = false,
+0306 |   })
+0307 |   Tab:AddSection({ Name = "「 RP/BIO Name 」" })
+0308 |   Tab:AddDropdown({
+0309 |     Name = "Custom Name:",
+0310 |     Default = "",
+0311 |     Options = {
+0312 |       "HACKER", "SANDER XY THE BEST", "DARK WEB", "2026", "1x1x1x1", "OWNER",
+0313 |       "BYE SANDER X FOREVER!",
+0314 |     },
+0315 |     Callback = function(value30)
+0316 |       local findFirstChild12 = replicatedStorage:FindFirstChild("RE")
+0317 |         :FindFirstChild("1RPNam1eTex1t")
+0318 |
+0319 |       if not findFirstChild12 then
+0320 |         return
+0321 |       end
+0322 |
+0323 |       local v47 = {
+0324 |         HACKER = "҉H҉҉A҉҉C҉҉K҉҉E҉҉R҉",
+0325 |         ["SANDER XY THE BEST"] = "҉S҉҉A҉҉N҉҉D҉҉E҉҉R҉ ҉X҉ ҉T҉҉H҉҉E҉ ҉B҉҉E҉҉S҉҉T҉",
+0326 |         ["DARK WEB"] = "҉D҉҉A҉҉R҉҉K҉ ҉W҉҉E҉҉B҉",
+0327 |         ["2026"] = "҉2҉҉0҉҉2҉҉6҉",
+0328 |         ["1x1x1x1"] = "҉1҉҉x҉҉1҉҉x҉҉1҉҉x҉҉1҉",
+0329 |         OWNER = "҉O҉҉W҉҉N҉҉E҉҉R҉",
+0330 |         ["BYE SANDER X FOREVER!"] = "҉B҉҉Y҉҉E҉ ҉S҉҉A҉҉N҉҉D҉҉E҉҉R҉ ҉X҉ ҉F҉҉O҉҉R҉҉E҉҉V҉҉E҉҉R҉҉!҉",
+0331 |       }
+0332 |
+0333 |       if v47[value30] then
+0334 |         args = { "RolePlayName", v47[value30] }
+0335 | [omitted] Server or synthetic interaction
+0336 |       end
+0337 |     end,
+0338 |   })
+0339 |   Tab:AddTextbox({
+0340 |     Name = "RolePlay Name:",
+0341 |     Default = "Here Write",
+0342 |     TextDisappear = true,
+0343 |     Callback = function(value31)
+0344 |       args = { "RolePlayName", value31 }
+0345 |       local findFirstChild13 = replicatedStorage.RE:FindFirstChild("1RPNam1eTex1t")
+0346 |
+0347 |       if findFirstChild13 then
+0348 | [omitted] Server or synthetic interaction
+0349 |         print(". " .. value31)
+0350 |       end
+0351 |     end,
+0352 |   })
+0353 |   Tab:AddTextbox({
+0354 |     Name = "RolePlay Bio:",
+0355 |     Default = "Here  Write",
+0356 |     TextDisappear = true,
+0357 |     Callback = function(value32)
+0358 |       args = { "RolePlayBio", value32 }
+0359 |       local findFirstChild14 = replicatedStorage.RE:FindFirstChild("1RPNam1eTex1t")
+0360 |
+0361 |       if findFirstChild14 then
+0362 | [omitted] Server or synthetic interaction
+0363 |         print(". " .. value32)
+0364 |       end
+0365 |     end,
+0366 |   })
+0367 |
+0368 |   findFirstChild8 = replicatedStorage.RE:FindFirstChild("1RPNam1eColo1r")
+0369 |   value = false
+0370 |   connect = nil
+0371 |   value2 = false
+0372 |   connect2 = nil
+0373 |
+0374 |   Tab:AddToggle({
+0375 |     Name = "RGB Name",
+0376 |     Default = false,
+0377 |     Callback = function(value33)
+0378 |       value = value33
+0379 |       local v48
+0380 |
+0381 |       if value and not connect then
+0382 |         v48 = 0
+0383 |         connect = runService.Heartbeat:Connect(function(delta)
+0384 |           if not value then
+0385 |             return
+0386 |           end
+0387 |
+0388 |           v48 = (v48 + delta * 0.15) % 1
+0389 | [omitted] Server or synthetic interaction
+0390 |         end)
+0391 |       elseif not value and connect then
+0392 |         connect:Disconnect()
+0393 |         connect = nil
+0394 |       end
+0395 |     end,
+0396 |   })
+0397 |   Tab:AddToggle({
+0398 |     Name = "RGB Bio",
+0399 |     Default = false,
+0400 |     Callback = function(value34)
+0401 |       value2 = value34
+0402 |       local v49
+0403 |
+0404 |       if value2 and not connect2 then
+0405 |         v49 = 0
+0406 |         connect2 = runService.Heartbeat:Connect(function(delta2)
+0407 |           if not value2 then
+0408 |             return
+0409 |           end
+0410 |
+0411 |           v49 = (v49 + delta2 * 0.15) % 1
+0412 | [omitted] Server or synthetic interaction
+0413 |         end)
+0414 |       elseif not value2 and connect2 then
+0415 |         connect2:Disconnect()
+0416 |         connect2 = nil
+0417 |       end
+0418 |     end,
+0419 |   })
+0420 |   Tab:AddSection({ Name = "「 Body Function 」" })
+0421 |
+0422 |   rainbowEnabled = false
+0423 |   rainbowColors = {
+0424 |     "Bright red", "Bright orange", "Bright yellow", "Bright green", "Bright blue",
+0425 |     "Bright violet",
+0426 |   }
+0427 |
+0428 |   function changeColor(p2)
+0429 | [omitted] Server or synthetic interaction
+0430 |   end
+0431 |
+0432 |   task.spawn(function()
+0433 |     while true do
+0434 |       if rainbowEnabled then
+0435 |         for _, value35 in ipairs(rainbowColors) do
+0436 |           if not rainbowEnabled then
+0437 |             break
+0438 |           end
+0439 |
+0440 |           changeColor(value35)
+0441 |           task.wait(0.3)
+0442 |         end
+0443 |       end
+0444 |
+0445 |       task.wait(0.3)
+0446 |     end
+0447 |   end)
+0448 |   Tab:AddToggle({
+0449 |     Name = "「 Loop Rainbow Skin 」",
+0450 |     Default = false,
+0451 |     Callback = function(value36) rainbowEnabled = value36 end,
+0452 |   })
+0453 |   value3 = false
+0454 |   LoopConnection = nil
+0455 |   v16 = false
+0456 |
+0457 |   Tab:AddToggle({
+0458 |     Name = "「 Loop Custom Body 」",
+0459 |     Default = false,
+0460 |     Callback = function(value37)
+0461 |       value3 = value37
+0462 |
+0463 |       if value37 then
+0464 |         v16 = false
+0465 |
+0466 |         if LoopConnection then
+0467 |           LoopConnection = nil
+0468 |         end
+0469 |
+0470 |         LoopConnection = task.spawn(function()
+0471 |           while value3 and not v16 do
+0472 |             replicatedStorage:WaitForChild("Remotes")
+0473 | [omitted] Server or synthetic interaction
+0474 |               { 86500008, 86500036, 86500054, 0, 0, 86498048 },
+0475 |             }))
+0476 |             replicatedStorage:WaitForChild("Remotes")
+0477 | [omitted] Server or synthetic interaction
+0478 |               { 27112025, 27112039, 27112052, 27112068, 27112056, 0 },
+0479 |             }))
+0480 |             replicatedStorage:WaitForChild("Remotes")
+0481 | [omitted] Server or synthetic interaction
+0482 |               { 4637244207, 4637242874, 4637116155, 4637243648, 4637242166, 4637245706 },
+0483 |             }))
+0484 |             replicatedStorage:WaitForChild("Remotes")
+0485 | [omitted] Server or synthetic interaction
+0486 |               unpack({ { 0, 0, 0, 0, 0, 0 } })
+0487 |             )
+0488 |             replicatedStorage:WaitForChild("Remotes")
+0489 | [omitted] Server or synthetic interaction
+0490 |               { 376532000, 376531012, 376530220, 376531703, 376531300, 0 },
+0491 |             }))
+0492 |             replicatedStorage:WaitForChild("Remotes")
+0493 | [omitted] Server or synthetic interaction
+0494 |               { 86500008, 86500036, 86500054, 86500078, 86500064, 86498048 },
+0495 |             }))
+0496 |             replicatedStorage:WaitForChild("Remotes")
+0497 | [omitted] Server or synthetic interaction
+0498 |               unpack({ { 0, 0, 0, 0, 0, 0 } })
+0499 |             )
+0500 |             replicatedStorage:WaitForChild("Remotes")
+0501 | [omitted] Server or synthetic interaction
+0502 |               { 86500008, 86500036, 86500054, 86500078, 86500064, 86498048 },
+0503 |             }))
+0504 |             replicatedStorage:WaitForChild("Remotes")
+0505 | [omitted] Server or synthetic interaction
+0506 |               { 86499666, 86499698, 86499716, 376547092, 376546668, 86498113 },
+0507 |             }))
+0508 |             replicatedStorage:WaitForChild("Remotes")
+0509 | [omitted] Server or synthetic interaction
+0510 |               { 86499666, 86499698, 86499716, 86499793, 86499753, 86498113 },
+0511 |             }))
+0512 |             replicatedStorage:WaitForChild("Remotes")
+0513 | [omitted] Server or synthetic interaction
+0514 |               { 86499666, 86499698, 86499716, 4637243648, 4637242166, 86498113 },
+0515 |             }))
+0516 |             replicatedStorage:WaitForChild("Remotes")
+0517 | [omitted] Server or synthetic interaction
+0518 |               { 86499666, 86499698, 86499716, 4637122096, 4637120072, 86498113 },
+0519 |             }))
+0520 |             replicatedStorage:WaitForChild("Remotes")
+0521 | [omitted] Server or synthetic interaction
+0522 |               { 86499666, 86499698, 86499716, 86500078, 86500064, 86498113 },
+0523 |             }))
+0524 |             replicatedStorage:WaitForChild("Remotes")
+0525 | [omitted] Server or synthetic interaction
+0526 |               { 4637151279, 4637120775, 4637119437, 4637122096, 4637120072, 86498113 },
+0527 |             }))
+0528 |             replicatedStorage:WaitForChild("Remotes")
+0529 | [omitted] Server or synthetic interaction
+0530 |               { 376547767, 376547341, 376547633, 376547092, 376546668, 86498113 },
+0531 |             }))
+0532 |             replicatedStorage:WaitForChild("Remotes")
+0533 | [omitted] Server or synthetic interaction
+0534 |               { 48474356, 1, 0, 0, 0, 0 },
+0535 |             }))
+0536 |
+0537 |             task.wait(0.5)
+0538 |           end
+0539 |         end)
+0540 |       else
+0541 |         v16 = true
+0542 |
+0543 |         if LoopConnection then
+0544 |           LoopConnection = nil
+0545 |         end
+0546 |
+0547 |         replicatedStorage:WaitForChild("Remotes")
+0548 | [omitted] Server or synthetic interaction
+0549 |       end
+0550 |     end,
+0551 |   })
+0552 |   Tab:AddSection({ Name = "「 Fire Effects (NO GAMEPASS!) 」" })
+0553 |
+0554 |   applyEmmiter = replicatedStorage.Remotes.ApplyEmmiter
+0555 |   v17 = { "Fire White", "Fire Orange", "Fire Green", "Fire Blue", "Fire Purple", "Fire Black" }
+0556 |   v18 = {
+0557 |     ["Fire White"] = { "1", "030FireWhite" },
+0558 |     ["Fire Orange"] = { "2", "031FireOrange" },
+0559 |     ["Fire Green"] = { "3", "032FireGreen" },
+0560 |     ["Fire Blue"] = { "4", "033FireBlue" },
+0561 |     ["Fire Purple"] = { "5", "034FirePurple" },
+0562 |     ["Fire Black"] = { "6", "035FireBlack" },
+0563 |   }
+0564 |   value4 = false
+0565 |   Tab:AddToggle({
+0566 |     Name = "「 Loop Fire Effects 」",
+0567 |     Default = false,
+0568 |     Callback = function(value38)
+0569 |       value4 = value38
+0570 |
+0571 |       if value38 then
+0572 |         spawn(function()
+0573 |           local count = 1
+0574 |
+0575 |           while value4 do
+0576 |             local v50 = v18[v17[count]]
+0577 |
+0578 |             if v50 then
+0579 |               local v51, v52 = unpack(v50)
+0580 | [omitted] Server or synthetic interaction
+0581 |             end
+0582 |
+0583 |             count = count + 1
+0584 |
+0585 |             if count > #v17 then
+0586 |               count = 1
+0587 |             end
+0588 |
+0589 |             wait(0.2)
+0590 |           end
+0591 |         end)
+0592 |       end
+0593 |     end,
+0594 |   })
+0595 |   applyEmmiter2 = replicatedStorage.Remotes.ApplyEmmiter
+0596 |   v19 = {
+0597 |     ["Fire White"] = { "1", "030FireWhite" },
+0598 |     ["Fire Orange"] = { "2", "031FireOrange" },
+0599 |     ["Fire Green"] = { "3", "032FireGreen" },
+0600 |     ["Fire Blue"] = { "4", "033FireBlue" },
+0601 |     ["Fire Purple"] = { "5", "034FirePurple" },
+0602 |     ["Fire Black"] = { "6", "035FireBlack" },
+0603 |   }
+0604 |
+0605 |   Tab:AddDropdown({
+0606 |     Name = "「 Select Fire Effect 」",
+0607 |     Default = nil,
+0608 |     Options = {
+0609 |       "Fire White", "Fire Orange", "Fire Green", "Fire Blue", "Fire Purple", "Fire Black",
+0610 |     },
+0611 |     Callback = function(value39)
+0612 |       local v53 = v19[value39]
+0613 |
+0614 |       if v53 then
+0615 |         local v54, v55 = unpack(v53)
+0616 | [omitted] Server or synthetic interaction
+0617 |       end
+0618 |     end,
+0619 |   })
+0620 |   Tab:AddSection({ Name = "「 Functions of need 」" })
+0621 |
+0622 |   localPlayer = players.LocalPlayer
+0623 |   local v56 = game
+0624 |
+0625 |   function f2(p3)
+0626 |     if p3 and typeof(p3) == "RBXScriptConnection" then
+0627 |       p3:Disconnect()
+0628 |     end
+0629 |   end
+0630 |
+0631 |   runService2 = v56:GetService("RunService")
+0632 |   list = {}
+0633 |
+0634 |   Tab:AddToggle({
+0635 |     Name = "「 Anti Sit 」",
+0636 |     Default = false,
+0637 |     Callback = function(value40)
+0638 |       local function connect4(waitForChild5)
+0639 |         if not waitForChild5 then
+0640 |           return
+0641 |         end
+0642 |
+0643 |         pcall(function() waitForChild5:SetStateEnabled(Enum.HumanoidStateType.Seated, false) end)
+0644 |         local connect5 = waitForChild5.StateChanged:Connect(function(_, p4)
+0645 |           if p4 == Enum.HumanoidStateType.Seated then
+0646 |             waitForChild5:ChangeState(Enum.HumanoidStateType.GettingUp)
+0647 |           end
+0648 |         end)
+0649 |
+0650 |         if connect5 then
+0651 |           table.insert(list, connect5)
+0652 |         end
+0653 |       end
+0654 |
+0655 |       local function connect6()
+0656 |         local function waitForChild6(p5)
+0657 |           local waitForChild7 = p5:WaitForChild("Humanoid", 5)
+0658 |
+0659 |           if waitForChild7 then
+0660 |             connect4(waitForChild7)
+0661 |           end
+0662 |         end
+0663 |
+0664 |         local connect7 = localPlayer.CharacterAdded:Connect(waitForChild6)
+0665 |
+0666 |         if connect7 then
+0667 |           table.insert(list, connect7)
+0668 |         end
+0669 |
+0670 |         if localPlayer.Character then
+0671 |           waitForChild6(localPlayer.Character)
+0672 |         end
+0673 |       end
+0674 |
+0675 |       local function f21()
+0676 |         for _, value41 in ipairs(list) do
+0677 |           f2(value41)
+0678 |         end
+0679 |
+0680 |         table.clear(list)
+0681 |         local humanoid = localPlayer.Character
+0682 |           and localPlayer.Character:FindFirstChildOfClass("Humanoid")
+0683 |
+0684 |         if humanoid then
+0685 |           pcall(function() humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated, true) end)
+0686 |         end
+0687 |       end
+0688 |
+0689 |       if value40 then
+0690 |         connect6()
+0691 |         local connect8 = runService2.Heartbeat:Connect(function()
+0692 |           local humanoid2 = localPlayer.Character
+0693 |             and localPlayer.Character:FindFirstChildOfClass("Humanoid")
+0694 |
+0695 |           if humanoid2 then
+0696 |             pcall(function() humanoid2:SetStateEnabled(Enum.HumanoidStateType.Seated, false) end)
+0697 |           end
+0698 |         end)
+0699 |
+0700 |         if connect8 then
+0701 |           table.insert(list, connect8)
+0702 |         end
+0703 |       else
+0704 |         f21()
+0705 |       end
+0706 |     end,
+0707 |   })
+0708 |   Tab:AddButton({
+0709 |     Name = "Free Cam By Wojtes_BMW",
+0710 |     Callback = function()
+0711 | [omitted] External script loading
+0712 | [omitted] External script loading
+0713 |       )()
+0714 |     end,
+0715 |   })
+0716 |   Tab:AddSection({ Name = "「 Radioactive 」" })
+0717 |   Tab:AddButton({
+0718 |     Name = "Radioactive Avatar",
+0719 |     Callback = function()
+0720 |       local localPlayer12 = players.LocalPlayer
+0721 |
+0722 |       if not localPlayer12 then
+0723 |         return
+0724 |       end
+0725 |
+0726 |       local findFirstChild15 = workspace:FindFirstChild("001_Lots")
+0727 |
+0728 |       if not findFirstChild15 then
+0729 |         return
+0730 |       end
+0731 |
+0732 |       local humanoidRootPart = localPlayer12.Character
+0733 |         and localPlayer12.Character:FindFirstChild("HumanoidRootPart")
+0734 |
+0735 |       if not humanoidRootPart then
+0736 |         return
+0737 |       end
+0738 |
+0739 |       local function f22(title, text, p6)
+0740 |         task.wait(0.5)
+0741 |         pcall(function()
+0742 |           starterGui:SetCore("SendNotification", {
+0743 |             Title = title,
+0744 |             Text = text,
+0745 |             Duration = 3,
+0746 |             Icon = p6 or "",
+0747 |           })
+0748 |         end)
+0749 |       end
+0750 |
+0751 |       local function findFirstChild16(instance4)
+0752 |         local housePickedByPlayer = instance4:FindFirstChild("HousePickedByPlayer") or instance4
+0753 |         local components = (housePickedByPlayer:FindFirstChild("HouseModel")
+0754 |           or housePickedByPlayer):FindFirstChild("Components")
+0755 |
+0756 |         if not components then
+0757 |           return false
+0758 |         end
+0759 |
+0760 |         local water = components:FindFirstChild("Water")
+0761 |
+0762 |         if not water then
+0763 |           return false
+0764 |         end
+0765 |
+0766 |         if (water:FindFirstChildWhichIsA("TouchTransmitter")
+0767 |             or water:FindFirstChildWhichIsA("TouchInterest"))
+0768 | [omitted] Server or synthetic interaction
+0769 | [omitted] Server or synthetic interaction
+0770 |           task.wait(0.1)
+0771 | [omitted] Server or synthetic interaction
+0772 |         else
+0773 |           local cframe3 = humanoidRootPart.CFrame
+0774 |           humanoidRootPart.CFrame = water.CFrame + Vector3.new(0, 5, 0)
+0775 |           task.wait(0.15)
+0776 |           humanoidRootPart.CFrame = cframe3
+0777 |         end
+0778 |
+0779 |         return true
+0780 |       end
+0781 |
+0782 |       for _, value42 in ipairs(findFirstChild15:GetChildren()) do
+0783 |         if value42.Name:lower():find("house") then
+0784 |           if findFirstChild16(value42) then
+0785 |             f22(
+0786 |               "XY Team", "Your Character Started Radioactived!", "rbxassetid://130069738634749"
+0787 |             )
+0788 |             return
+0789 |           end
+0790 |         end
+0791 |       end
+0792 |
+0793 |       for _, value43 in ipairs(findFirstChild15:GetChildren()) do
+0794 |         if not value43.Name:lower():find("house") then
+0795 |           if findFirstChild16(value43) then
+0796 |             f22(
+0797 |               "XY Team", "Your Character Started Radioactived!", "rbxassetid://130069738634749"
+0798 |             )
+0799 |             return
+0800 |           end
+0801 |         end
+0802 |       end
+0803 |     end,
+0804 |   })
+0805 |
+0806 |   localPlayer2 = players.LocalPlayer
+0807 |
+0808 |   if not localPlayer2 then
+0809 |     return
+0810 |   end
+0811 |
+0812 |   value5 = false
+0813 |   v20 = false
+0814 |
+0815 |   Tab:AddToggle({
+0816 |     Name = "「 Loop Radioactive Avatar 」",
+0817 |     Default = false,
+0818 |     Callback = function(value44)
+0819 |       if not v20 then
+0820 |         v20 = true
+0821 |         value5 = value44
+0822 |         return
+0823 |       end
+0824 |
+0825 |       value5 = value44
+0826 |
+0827 |       if value44 then
+0828 |         starterGui:SetCore("SendNotification", {
+0829 |           Title = "XY Team",
+0830 |           Text = "You have enabled the Loop Radioactive Avatar.",
+0831 |           Duration = 3,
+0832 |           Icon = "rbxassetid://130069738634749",
+0833 |         })
+0834 |         task.spawn(function()
+0835 |           local function findFirstChild17(instance5, humanoidRootPart2)
+0836 |             local housePickedByPlayer2 = instance5:FindFirstChild("HousePickedByPlayer")
+0837 |               or instance5
+0838 |             local components2 = (housePickedByPlayer2:FindFirstChild("HouseModel")
+0839 |               or housePickedByPlayer2):FindFirstChild("Components")
+0840 |
+0841 |             if not components2 then
+0842 |               return false
+0843 |             end
+0844 |
+0845 |             local water2 = components2:FindFirstChild("Water")
+0846 |
+0847 |             if not water2 then
+0848 |               return false
+0849 |             end
+0850 |
+0851 |             if (water2:FindFirstChildWhichIsA("TouchTransmitter")
+0852 |                 or water2:FindFirstChildWhichIsA("TouchInterest"))
+0853 | [omitted] Server or synthetic interaction
+0854 | [omitted] Server or synthetic interaction
+0855 |               task.wait(0.1)
+0856 | [omitted] Server or synthetic interaction
+0857 |             else
+0858 |               local cframe4 = humanoidRootPart2.CFrame
+0859 |               humanoidRootPart2.CFrame = water2.CFrame + Vector3.new(0, 5, 0)
+0860 |               task.wait(0.15)
+0861 |               humanoidRootPart2.CFrame = cframe4
+0862 |             end
+0863 |
+0864 |             return true
+0865 |           end
+0866 |
+0867 |           while value5 do
+0868 |             local findFirstChild18 = workspace:FindFirstChild("001_Lots")
+0869 |             local humanoidRootPart3 = localPlayer2.Character
+0870 |               and localPlayer2.Character:FindFirstChild("HumanoidRootPart")
+0871 |
+0872 |             if findFirstChild18 and humanoidRootPart3 then
+0873 |               local flag = false
+0874 |
+0875 |               for _, value45 in ipairs(findFirstChild18:GetChildren()) do
+0876 |                 if value45.Name:lower():find("house")
+0877 |                   and findFirstChild17(value45, humanoidRootPart3) then
+0878 |                   flag = true
+0879 |                   break
+0880 |                 end
+0881 |               end
+0882 |
+0883 |               if not flag then
+0884 |                 for _, value46 in ipairs(findFirstChild18:GetChildren()) do
+0885 |                   if not value46.Name:lower():find("house")
+0886 |                     and findFirstChild17(value46, humanoidRootPart3) then
+0887 |                     break
+0888 |                   end
+0889 |                 end
+0890 |               end
+0891 |             end
+0892 |
+0893 |             task.wait(30)
+0894 |           end
+0895 |         end)
+0896 |       else
+0897 |         starterGui:SetCore("SendNotification", {
+0898 |           Title = "XY Team",
+0899 |           Text = "You have disabled the Loop Radioactive Avatar.",
+0900 |           Duration = 3,
+0901 |           Icon = "rbxassetid://130069738634749",
+0902 |         })
+0903 |       end
+0904 |     end,
+0905 |   })
+0906 |   Tab:AddSection({ Name = "「 Smoke 」" })
+0907 |   Tab:AddButton({
+0908 |     Name = "Smoke Avatar",
+0909 |     Callback = function()
+0910 |       local localPlayer13 = players.LocalPlayer
+0911 |       local humanoidRootPart4 = (localPlayer13.Character
+0912 |         or localPlayer13.CharacterAdded:Wait()):WaitForChild("HumanoidRootPart")
+0913 |       local catchFire = workspace:FindFirstChild("Mall")
+0914 |         and workspace.Mall:FindFirstChild("Pizza")
+0915 |         and workspace.Mall.Pizza:FindFirstChild("PizzaOven")
+0916 |         and workspace.Mall.Pizza.PizzaOven:FindFirstChild("CatchFire")
+0917 |
+0918 |       if not catchFire then
+0919 |         return
+0920 |       end
+0921 |
+0922 | [omitted] Server or synthetic interaction
+0923 |       task.wait(0.1)
+0924 | [omitted] Server or synthetic interaction
+0925 |       starterGui:SetCore("SendNotification", {
+0926 |         Title = "XY Team",
+0927 |         Text = "Your Character Started Smoking!",
+0928 |         Duration = 3,
+0929 |         Icon = "rbxassetid://130069738634749",
+0930 |       })
+0931 |     end,
+0932 |   })
+0933 |
+0934 |   value6 = false
+0935 |   v21 = false
+0936 |
+0937 |   Tab:AddToggle({
+0938 |     Name = "「 Loop Smoke Avatar 」",
+0939 |     Default = false,
+0940 |     Callback = function(value47)
+0941 |       if not v21 then
+0942 |         v21 = true
+0943 |         return
+0944 |       end
+0945 |
+0946 |       value6 = value47
+0947 |
+0948 |       if value47 then
+0949 |         starterGui:SetCore("SendNotification", {
+0950 |           Title = "XY Team",
+0951 |           Text = "You have enabled the Loop Smoke Avatar.",
+0952 |           Duration = 3,
+0953 |           Icon = "rbxassetid://130069738634749",
+0954 |         })
+0955 |         task.spawn(function()
+0956 |           while value6 do
+0957 |             local localPlayer14 = players.LocalPlayer
+0958 |             local humanoidRootPart5 = (localPlayer14.Character
+0959 |               or localPlayer14.CharacterAdded:Wait()):WaitForChild("HumanoidRootPart")
+0960 |             local catchFire2 = workspace:FindFirstChild("Mall")
+0961 |               and workspace.Mall:FindFirstChild("Pizza")
+0962 |               and workspace.Mall.Pizza:FindFirstChild("PizzaOven")
+0963 |               and workspace.Mall.Pizza.PizzaOven:FindFirstChild("CatchFire")
+0964 |
+0965 |             if catchFire2 then
+0966 | [omitted] Server or synthetic interaction
+0967 |               task.wait(0.1)
+0968 | [omitted] Server or synthetic interaction
+0969 |             end
+0970 |
+0971 |             task.wait(1)
+0972 |           end
+0973 |         end)
+0974 |       else
+0975 |         starterGui:SetCore("SendNotification", {
+0976 |           Title = "XY Team",
+0977 |           Text = "You have disabled the Loop Smoke Avatar.",
+0978 |           Duration = 3,
+0979 |           Icon = "rbxassetid://130069738634749",
+0980 |         })
+0981 |       end
+0982 |     end,
+0983 |   })
+0984 |   Tab = window:MakeTab({
+0985 |     Name = "「 Fun 」",
+0986 |     Icon = "rbxassetid://7734021680",
+0987 |     PremiumOnly = false,
+0988 |   })
+0989 |   Tab:AddSection({ Name = "「 Help 」" })
+0990 |   Tab:AddButton({
+0991 |     Name = "Equip ALL",
+0992 |     Callback = function()
+0993 |       LocalPlayer = players.LocalPlayer
+0994 |
+0995 |       function equipAllTools()
+0996 |         backpack = LocalPlayer.Backpack
+0997 |         character = LocalPlayer.Character
+0998 |
+0999 |         for _, value48 in pairs(backpack:GetChildren()) do
+1000 |           if value48:IsA("Tool") then
+1001 |             value48.Parent = character
+1002 |           end
+1003 |         end
+1004 |       end
+1005 |
+1006 |       equipAllTools()
+1007 |     end,
+1008 |   })
+1009 |   Tab:AddButton({
+1010 |     Name = "Restart Items",
+1011 |     Callback = function()
+1012 |       local localPlayer15 = players.LocalPlayer
+1013 |       local v57 = localPlayer15.Character or localPlayer15.CharacterAdded:Wait()
+1014 |       v57:WaitForChild("Humanoid").Health = 0
+1015 |     end,
+1016 |   })
+1017 |   Tab:AddSection({ Name = "「 Secret items 」" })
+1018 |   Tab:AddButton({
+1019 |     Name = "Get Chainsaw",
+1020 |     Callback = function()
+1021 |       local localPlayer16 = players.LocalPlayer
+1022 | [omitted] Server or synthetic interaction
+1023 |         unpack(
+1024 |         {
+1025 |         "ToolGiveToServer", localPlayer16, "Chainsaw",
+1026 |       }
+1027 |       )
+1028 |       )
+1029 |     end,
+1030 |   })
+1031 |   Tab:AddButton({
+1032 |     Name = "Get MoneyGun",
+1033 |     Callback = function()
+1034 |       local localPlayer17 = players.LocalPlayer
+1035 | [omitted] Server or synthetic interaction
+1036 |         unpack(
+1037 |         {
+1038 |         "ToolGiveToServer", localPlayer17, "MoneyGun",
+1039 |       }
+1040 |       )
+1041 |       )
+1042 |     end,
+1043 |   })
+1044 |   Tab:AddButton({
+1045 |     Name = "Get Cannon",
+1046 |     Callback = function()
+1047 |       local localPlayer18 = players.LocalPlayer
+1048 | [omitted] Server or synthetic interaction
+1049 |         unpack(
+1050 |         {
+1051 |         "ToolGiveToServer", localPlayer18, "Cannon",
+1052 |       }
+1053 |       )
+1054 |       )
+1055 |     end,
+1056 |   })
+1057 |   Tab:AddButton({
+1058 |     Name = "Get Nuclear Barrel",
+1059 |     Callback = function()
+1060 |       local localPlayer19 = players.LocalPlayer
+1061 | [omitted] Server or synthetic interaction
+1062 |         unpack(
+1063 |         {
+1064 |         "ToolGiveToServer", localPlayer19, "NuclearBarrel",
+1065 |       }
+1066 |       )
+1067 |       )
+1068 |     end,
+1069 |   })
+1070 |   Tab:AddButton({
+1071 |     Name = "Get Crystals",
+1072 |     Callback = function()
+1073 |       args = { "PickingTools", "Crystals" }
+1074 | [omitted] Server or synthetic interaction
+1075 |     end,
+1076 |   })
+1077 |   Tab:AddButton({
+1078 |     Name = "Get Snow Cannon",
+1079 |     Callback = function()
+1080 |       local localPlayer20 = players.LocalPlayer
+1081 | [omitted] Server or synthetic interaction
+1082 |         unpack(
+1083 |         {
+1084 |         "ToolGiveToServer", localPlayer20, "SnowballCannon",
+1085 |       }
+1086 |       )
+1087 |       )
+1088 |     end,
+1089 |   })
+1090 |   Tab:AddSection({ Name = "「 For Buildings 」" })
+1091 |
+1092 |   value7 = false
+1093 |   Tab:AddToggle({
+1094 |     Name = "「 Spin 」",
+1095 |     Default = false,
+1096 |     Callback = function(value49) value7 = value49 end,
+1097 |   })
+1098 |   runService.RenderStepped:Connect(function()
+1099 |     if value7 then
+1100 |       local localPlayer21 = players.LocalPlayer
+1101 |       local humanoidRootPart6 = (localPlayer21.Character
+1102 |         or localPlayer21.CharacterAdded:Wait()):FindFirstChild("HumanoidRootPart")
+1103 |
+1104 |       if humanoidRootPart6 then
+1105 |         humanoidRootPart6.CFrame = humanoidRootPart6.CFrame * CFrame.Angles(0, math.rad(35), 0)
+1106 |       end
+1107 |     end
+1108 |   end)
+1109 |
+1110 |   Tab:AddSection({ Name = "「 Drop Function 」" })
+1111 |   Tab:AddButton({
+1112 |     Name = "Get All Items (U NEED THIS)",
+1113 |     Callback = function()
+1114 |       args = { "ClearAllTools" }
+1115 | [omitted] Server or synthetic interaction
+1116 |         unpack(args)
+1117 |       )
+1118 |       local localPlayer22 = players.LocalPlayer
+1119 |       local v58 = localPlayer22.Character or localPlayer22.CharacterAdded:Wait()
+1120 |       local currentCamera3 = workspace.CurrentCamera
+1121 |       local list7 = {
+1122 |         "Bloxaide", "Coke", "BottledWater", "Milk", "Mocha", "ShakeChocolate", "FrapStrawberry",
+1123 |         "FrapMint", "Icecream", "Hershey", "Reeses", "CottonCandyPurple", "CakePink", "Donut",
+1124 |         "CookieChip", "YummyBread", "MuffinBlueBerry", "Pizza", "Pretzel", "Waffle", "Guda",
+1125 |         "Burrito", "HotDog", "Chips", "Popcorn", "Sandwich", "Taco", "Hamburger", "AppleGreen",
+1126 |         "BreakfestPlate1", "BurgerTray", "DinnerPlate3", "DinnerPlate1", "Banana", "Apple",
+1127 |         "DinnerPlate2", "LunchPlate1", "PrisonTray", "TakeOutPizza", "TakeOutHappyBurger",
+1128 |         "TakeOut", "Weights", "Mop", "Basketball", "LaundryBasket", "Box", "Shovel", "Bucket",
+1129 |         "WateringCan", "Cones", "StopSign", "FireX", "Wrench", "Axe", "Hammer", "Guitar",
+1130 |         "Roses", "Present", "Camcorder", "ElectricGuitar", "Microphone", "Balloon",
+1131 |         "FishingRod", "Umbrella", "Marshmello", "HandRadio", "Binocks", "FlashLight",
+1132 |         "GhostMeter", "CreditCardGirl", "DuffleBagMoney", "Money", "CreditCardBoy", "DuffleBag",
+1133 |         "Bomb", "Bow", "SwordWood", "Sniper", "Assault", "Glock", "GlockBrown", "Shotgun",
+1134 |         "Cuffs", "Taser", "PlaneTicket", "Hairbrush", "Toothbrush", "Trophy", "SWATShield",
+1135 |         "Ear", "Medicine", "BabyMonkey", "BabyBottle", "BabyHippo", "BabyGirl", "BabyBoy",
+1136 |         "Licence", "Paper", "ClipBoard", "Ticket", "Envelope", "Book", "Sign", "Paperbag",
+1137 |         "Laptop", "Ipad", "Iphone", "SprayCan", "PaintRoller", "BrushAndPalette", "SketchBook",
+1138 |         "BoxOfChocolates", "Cupcake", "DessertTray", "ChineseTray", "SubwayTray", "Boombox",
+1139 |         "DSLR Camera", "Megaphone", "ClapperBoard", "Lipstick", "PowderCompactBrush",
+1140 |         "Sparkler", "AnimalCatBlack", "AnimalCatBrown", "AnimalCatCarrier", "AnimalCatGrey",
+1141 |         "AnimalCatTan", "AnimalCatWhite", "AnimalDogBlack", "AnimalDogBrown", "AnimalDogGrey",
+1142 |         "AnimalDogTan", "AnimalDogWhite", "AnimalKittenBlack", "AnimalKittenBrown",
+1143 |         "AnimalKittenCarrier", "AnimalKittenGrey", "AnimalKittenTan", "AnimalKittenWhite",
+1144 |         "AnimalPuppyBlack", "AnimalPuppyBrown", "AnimalPuppyCarrier", "AnimalPuppyGrey",
+1145 |         "AnimalPuppyTan", "AnimalPuppyWhite",
+1146 |       }
+1147 |       local findFirstChild19 = replicatedStorage:WaitForChild("RE"):FindFirstChild("1Too1l")
+1148 |
+1149 |       if not findFirstChild19 then
+1150 |         return
+1151 |       end
+1152 |
+1153 |       local function makeFolder(p7)
+1154 |         local function getChildren5(instance6)
+1155 |           for _, value50 in ipairs(instance6:GetChildren()) do
+1156 |             if value50:IsA("Tool") and value50.Name == p7 then
+1157 |               return true
+1158 |             end
+1159 |           end
+1160 |
+1161 |           return false
+1162 |         end
+1163 |
+1164 |         return getChildren5(localPlayer22.Backpack)
+1165 |           or v58 and getChildren5(v58)
+1166 |           or getChildren5(localPlayer22:FindFirstChildOfClass("StarterGear")
+1167 |             or Instance.new("Folder"))
+1168 |       end
+1169 |
+1170 |       local list8 = {}
+1171 |
+1172 |       for _, value51 in ipairs(list7) do
+1173 |         if not makeFolder(value51) then
+1174 |           table.insert(list8, value51)
+1175 |         end
+1176 |       end
+1177 |
+1178 |       if #list8 == 0 then
+1179 |         starterGui:SetCore("SendNotification", {
+1180 |           Title = "XY Team",
+1181 |           Text = "You already have all the items",
+1182 |           Duration = 3,
+1183 |           Icon = "rbxassetid://130069738634749",
+1184 |         })
+1185 |         return
+1186 |       end
+1187 |
+1188 |       v58:WaitForChild("HumanoidRootPart").Anchored = true
+1189 |       local cameraType = currentCamera3.CameraType
+1190 |       local cameraSubject = currentCamera3.CameraSubject
+1191 |
+1192 |       currentCamera3.CameraType = Enum.CameraType.Scriptable
+1193 |       currentCamera3.CFrame = CFrame.new(
+1194 |         -28.4476147, -114.799881, 40.9905739, 0.774168968, 0.24523823, -0.583541453,
+1195 |         -1.9316543e-8, 0.921896994, 0.387434989, 0.632979035, -0.299940139, 0.71370405
+1196 |       )
+1197 |
+1198 |       for _, value52 in ipairs(list8) do
+1199 | [omitted] Server or synthetic interaction
+1200 |       end
+1201 |
+1202 |       starterGui:SetCore("SendNotification", {
+1203 |         Title = "XY Team",
+1204 |         Text = "You got missing items!",
+1205 |         Duration = 3,
+1206 |         Icon = "rbxassetid://130069738634749",
+1207 |       })
+1208 |
+1209 |       currentCamera3.CameraType = cameraType
+1210 |       currentCamera3.CameraSubject = cameraSubject
+1211 |
+1212 |       wait(1)
+1213 |       local screenGui = players.LocalPlayer:WaitForChild("PlayerGui")
+1214 |         :FindFirstChild("ScreenGui")
+1215 |
+1216 |       if screenGui then
+1217 |         screenGui:Destroy()
+1218 |       end
+1219 |
+1220 |       v58.HumanoidRootPart.Anchored = false
+1221 |     end,
+1222 |   })
+1223 |   Tab:AddButton({
+1224 |     Name = "Drop All Items",
+1225 |     Callback = function()
+1226 |       local localPlayer23 = players.LocalPlayer
+1227 |
+1228 |       local function findFirstChild20()
+1229 |         local v59 = localPlayer23.Character
+1230 |         local v60 = localPlayer23:FindFirstChild("Backpack")
+1231 |
+1232 |         if v59 and v60 then
+1233 |           for _, value53 in ipairs(v59:GetChildren()) do
+1234 |             if value53:IsA("Tool") then
+1235 |               value53.Parent = v60
+1236 |             end
+1237 |           end
+1238 |         end
+1239 |       end
+1240 |
+1241 |       findFirstChild20()
+1242 |
+1243 |       local getChildren6 = players.LocalPlayer.Backpack:GetChildren()
+1244 |
+1245 |       for k = 1, #getChildren6 do
+1246 |         local object2 = getChildren6[k]
+1247 |
+1248 |         if object2:IsA("Tool") then
+1249 |           object2.Parent = players.LocalPlayer.Character
+1250 |         end
+1251 |       end
+1252 |
+1253 |       wait(0)
+1254 |       local localPlayer24 = players.LocalPlayer
+1255 |
+1256 |       local function findFirstChild21()
+1257 |         local v61 = localPlayer24.Character
+1258 |         local v62 = localPlayer24:FindFirstChild("Backpack")
+1259 |
+1260 |         if v61 and v62 then
+1261 |           for _, value54 in ipairs(v61:GetChildren()) do
+1262 |             if value54:IsA("Tool") then
+1263 |               value54.Parent = v62
+1264 |             end
+1265 |           end
+1266 |         end
+1267 |       end
+1268 |
+1269 |       findFirstChild21()
+1270 |
+1271 |       wait(0)
+1272 |       local localPlayer25 = players.LocalPlayer
+1273 |
+1274 |       for _, value55 in pairs({
+1275 |         localPlayer25.Backpack, localPlayer25.Character or localPlayer25.CharacterAdded:Wait(),
+1276 |       }) do
+1277 |         for _, value56 in pairs(value55:GetChildren()) do
+1278 |           if value56:IsA("Tool") then
+1279 |             for _, handle1 in pairs(value56:GetDescendants()) do
+1280 |               if handle1:IsA("BasePart") then
+1281 |                 handle1.CanCollide = true
+1282 |
+1283 |                 if handle1.Name == "Handle" then
+1284 |                   handle1.Name = "Handle1"
+1285 |                 end
+1286 |               end
+1287 |             end
+1288 |           end
+1289 |         end
+1290 |       end
+1291 |
+1292 |       wait(0)
+1293 |       local getChildren7 = players.LocalPlayer.Backpack:GetChildren()
+1294 |
+1295 |       for m = 1, #getChildren7 do
+1296 |         local object3 = getChildren7[m]
+1297 |
+1298 |         if object3:IsA("Tool") then
+1299 |           object3.Parent = players.LocalPlayer.Character
+1300 |         end
+1301 |
+1302 |         wait(0)
+1303 |       end
+1304 |
+1305 |       wait(4)
+1306 |       local localPlayer26 = players.LocalPlayer
+1307 |
+1308 |       local function findFirstChild22()
+1309 |         local v63 = localPlayer26.Character
+1310 |         local v64 = localPlayer26:FindFirstChild("Backpack")
+1311 |
+1312 |         if v63 and v64 then
+1313 |           for _, value57 in ipairs(v63:GetChildren()) do
+1314 |             if value57:IsA("Tool") then
+1315 |               value57.Parent = v64
+1316 |             end
+1317 |           end
+1318 |         end
+1319 |       end
+1320 |
+1321 |       findFirstChild22()
+1322 |
+1323 |       local localPlayer27 = players.LocalPlayer
+1324 |
+1325 |       for _, value58 in pairs({
+1326 |         localPlayer27.Backpack, localPlayer27.Character or localPlayer27.CharacterAdded:Wait(),
+1327 |       }) do
+1328 |         for _, value59 in pairs(value58:GetChildren()) do
+1329 |           if value59:IsA("Tool") then
+1330 |             for _, handle in pairs(value59:GetDescendants()) do
+1331 |               if handle:IsA("BasePart") then
+1332 |                 handle.CanCollide = true
+1333 |
+1334 |                 if handle.Name == "Handle1" then
+1335 |                   handle.Name = "Handle"
+1336 |                 end
+1337 |               end
+1338 |             end
+1339 |           end
+1340 |         end
+1341 |       end
+1342 |     end,
+1343 |   })
+1344 |   Tab:AddSection({ Name = "「 Trails 」" })
+1345 |
+1346 |   localPlayer3 = players.LocalPlayer
+1347 |   value8 = false
+1348 |   v23 = "Skibidi"
+1349 |   cframe = CFrame.new(1201.5882568359, 50, 1227.5556640625)
+1350 |   v24 = {
+1351 |     ["Trailing Blocks"] = { PropType = "QuarterFloor", PropCategory = "Building" },
+1352 |     ["Trailing Bunkers"] = { PropType = "BigGunBunker", PropCategory = "Building" },
+1353 |     ["Trailing Fire"] = { PropType = "TorchFireLong", PropCategory = "Torch" },
+1354 |     ["Trailing Blue Lights"] = { PropType = "DanceMachineCouple", PropCategory = "Lights" },
+1355 |     ["Trailing Dance Machine"] = { PropType = "DanceMachineCouple", PropCategory = "Screens" },
+1356 |     ["Trailing Snowman"] = { PropType = "ChristmasSnowman", PropCategory = "Christmas" },
+1357 |     ["Trailing Trampoline"] = { PropType = "Summer2026Trampoline", PropCategory = "Carnival" },
+1358 |     ["Trailing Horses"] = { PropType = "HorseBigBrown", PropCategory = "Horse" },
+1359 |     ["Trailing Slip And Slide"] = {
+1360 |       PropType = "Summer2026SlipAndSlide",
+1361 |       PropCategory = "Carnival",
+1362 |     },
+1363 |     ["Trailing Dogs"] = { PropType = "AnimalDogStand", PropCategory = "Animals" },
+1364 |   }
+1365 |   Tab:AddDropdown({
+1366 |     Name = "「 Select Trailing Prop 」",
+1367 |     Default = nil,
+1368 |     Options = {
+1369 |       "Trailing Blocks", "Trailing Bunkers", "Trailing Fire", "Trailing Blue Lights",
+1370 |       "Trailing Dance Machine", "Trailing Snowman", "Trailing Trampoline", "Trailing Horses",
+1371 |       "Trailing Slip And Slide", "Trailing Dogs",
+1372 |     },
+1373 |     Callback = function(value60) v23 = value60 end,
+1374 |   })
+1375 |
+1376 |   function findFirstChild3()
+1377 |     local v65 = localPlayer3.Character
+1378 |     local v66 = localPlayer3.Backpack
+1379 |
+1380 |     if v65 then
+1381 |       if v65:FindFirstChild("PropMaker") then
+1382 |         return true
+1383 |       end
+1384 |     end
+1385 |
+1386 |     if v66 then
+1387 |       if v66:FindFirstChild("PropMaker") then
+1388 |         return true
+1389 |       end
+1390 |     end
+1391 |
+1392 |     return false
+1393 |   end
+1394 |
+1395 |   function findFirstChild()
+1396 |     local v67 = localPlayer3.Character
+1397 |     local v68 = localPlayer3.Backpack
+1398 |
+1399 |     if v67 then
+1400 |       local propMaker = v67:FindFirstChild("PropMaker")
+1401 |
+1402 |       if propMaker then
+1403 |         return propMaker
+1404 |       end
+1405 |     end
+1406 |
+1407 |     if v68 then
+1408 |       local propMaker2 = v68:FindFirstChild("PropMaker")
+1409 |
+1410 |       if propMaker2 then
+1411 |         return propMaker2
+1412 |       end
+1413 |     end
+1414 |
+1415 |     return nil
+1416 |   end
+1417 |
+1418 |   function waitForChild3()
+1419 |     local v69 = localPlayer3.Character or localPlayer3.CharacterAdded:Wait()
+1420 |     local humanoid3 = v69:WaitForChild("Humanoid")
+1421 |     local cframe5 = v69.HumanoidRootPart.CFrame
+1422 |     local v70 = v24[v23]
+1423 |
+1424 |     if not v70 then
+1425 |       return
+1426 |     end
+1427 |
+1428 |     humanoid3.WalkSpeed = 0
+1429 |     humanoid3.JumpPower = 0
+1430 |
+1431 |     replicatedStorage:WaitForChild("RE"):WaitForChild("1Clea1rTool1s")
+1432 | [omitted] Server or synthetic interaction
+1433 |     task.wait(1)
+1434 |
+1435 |     if not findFirstChild3() then
+1436 | [omitted] Server or synthetic interaction
+1437 |         "PickingTools", "PropMaker"
+1438 |       )
+1439 |       task.wait(0.5)
+1440 |     end
+1441 |
+1442 |     local v71 = findFirstChild()
+1443 |
+1444 |     if v71 then
+1445 |       humanoid3:EquipTool(v71)
+1446 |     end
+1447 |
+1448 |     task.wait(0.5)
+1449 | [omitted] Server or synthetic interaction
+1450 |       "RequestingPropName", v70.PropType, v70.PropCategory
+1451 |     )
+1452 |     v69.HumanoidRootPart.CFrame = cframe
+1453 |     task.wait(0.5)
+1454 |
+1455 |     for n = 1, 15 do
+1456 |       if not value8 then
+1457 |         break
+1458 |       end
+1459 |
+1460 |       local propMaker3 = v69:FindFirstChild("PropMaker")
+1461 |
+1462 |       if propMaker3 then
+1463 |         local toolPropMake = propMaker3:FindFirstChild("Tool_PropMake")
+1464 |
+1465 |         if toolPropMake then
+1466 | [omitted] Server or synthetic interaction
+1467 |             and workspace.Model:FindFirstChild("CornerHills"), cframe.Position)
+1468 |         end
+1469 |       end
+1470 |
+1471 |       task.wait(0.9)
+1472 |     end
+1473 |
+1474 |     v69.HumanoidRootPart.CFrame = cframe5
+1475 |
+1476 |     humanoid3.WalkSpeed = 16
+1477 |     humanoid3.JumpPower = 50
+1478 |   end
+1479 |
+1480 |   function waitForChild4()
+1481 |     local humanoidRootPart7 = (localPlayer3.Character
+1482 |       or localPlayer3.CharacterAdded:Wait()):WaitForChild("HumanoidRootPart")
+1483 |     local findFirstChild23 = workspace:FindFirstChild("WorkspaceCom")
+1484 |       and workspace.WorkspaceCom:FindFirstChild("001_TrafficCones")
+1485 |     local v72 = "Prop" .. localPlayer3.Name
+1486 |
+1487 |     if not findFirstChild23 then
+1488 |       return
+1489 |     end
+1490 |
+1491 |     while value8 do
+1492 |       for _, value61 in ipairs(findFirstChild23:GetChildren()) do
+1493 |         if value61.Name == v72 then
+1494 |           local setCurrentCFrame = value61:FindFirstChild("SetCurrentCFrame")
+1495 |
+1496 |           if setCurrentCFrame then
+1497 | [omitted] Server or synthetic interaction
+1498 |           end
+1499 |         end
+1500 |       end
+1501 |
+1502 |       task.wait(0.1)
+1503 |     end
+1504 |   end
+1505 |
+1506 |   Tab:AddToggle({
+1507 |     Name = "「 Start 」",
+1508 |     Default = false,
+1509 |     Callback = function(value62)
+1510 |       value8 = value62
+1511 |
+1512 |       if value62 then
+1513 |         v22 = task.spawn(function()
+1514 |           waitForChild3()
+1515 |
+1516 |           if value8 then
+1517 |             waitForChild4()
+1518 |           end
+1519 |         end)
+1520 |       else
+1521 |         pcall(function()
+1522 |           replicatedStorage:WaitForChild("RE"):WaitForChild("1Clea1rTool1s")
+1523 | [omitted] Server or synthetic interaction
+1524 |         end)
+1525 |         local v73 = localPlayer3.Character
+1526 |
+1527 |         if v73 then
+1528 |           local humanoid4 = v73:FindFirstChild("Humanoid")
+1529 |
+1530 |           if humanoid4 then
+1531 |             humanoid4.WalkSpeed = 16
+1532 |             humanoid4.JumpPower = 50
+1533 |           end
+1534 |         end
+1535 |       end
+1536 |     end,
+1537 |   })
+[1538-1988 omitted] Actions targeting other players with props
+1989 |   Tab = window:MakeTab({
+1990 |     Name = "「 House 」",
+1991 |     Icon = "rbxassetid://7734021680",
+1992 |     PremiumOnly = false,
+1993 |   })
+[1994-2162 omitted] Bulk permission changes and automatic unban actions
+2163 |   Section = Tab:AddSection({ Name = "「 House Music ID 」(GAMEPASS!)" })
+2164 |   houseMusicTextBox = Tab:AddTextbox({
+2165 |     Name = "「 Music ID [Only For House] 」",
+2166 |     Default = "",
+2167 |     TextDisappear = false,
+2168 |     Callback = function(value85) houseMusicId = value85 end,
+2169 |   })
+2170 |
+2171 |   Tab:AddButton({
+2172 |     Name = "Play Music",
+2173 |     Description = "The Music Is Only for the House",
+2174 |     Callback = function()
+2175 |       if houseMusicId and houseMusicId ~= "" then
+2176 |         args = { "PickHouseMusicText", houseMusicId }
+2177 | [omitted] Server or synthetic interaction
+2178 |       else
+2179 |         starterGui:SetCore("SendNotification", {
+2180 |           Title = "XY Team",
+2181 |           Text = "Please enter a valid Music ID!",
+2182 |           Duration = 3,
+2183 |           Icon = "rbxassetid://130069738634749",
+2184 |         })
+2185 |       end
+2186 |     end,
+2187 |   })
+2188 |   Tab:AddSection({ Name = "「 House Teleport 」" })
+2189 |   Tab:AddParagraph("INFO", "From 1 to 15.")
+2190 |
+2191 |   v29 = {
+2192 |     ["1"] = CFrame.new(
+2193 |       -23.4970779, 32.0248184, 428.582214, -0.999945521, 3.64639767e-8, -0.0104385689,
+2194 |       3.69953632e-8, 1, -5.07129947e-8, 0.0104385689, -5.10964107e-8, -0.999945521
+2195 |     ),
+2196 |     ["2"] = CFrame.new(
+2197 |       149.726379, 32.0248222, 427.179504, -0.999974489, 3.9855319e-9, -0.00714386534,
+2198 |       3.71777098e-9, 1, 3.74945124e-8, 0.00714386534, 3.74669966e-8, -0.999974489
+2199 |     ),
+2200 |     ["3"] = CFrame.new(
+2201 |       254.710327, 32.0248222, 426.875793, -0.999447465, -3.91495014e-8, -0.033238437,
+2202 |       -3.99564328e-8, 1, 2.36128557e-8, 0.033238437, 2.4927898e-8, -0.999447465
+2203 |     ),
+2204 |     ["4"] = CFrame.new(
+2205 |       253.590363, 32.0248222, 398.252167, 0.99995625, -6.32453923e-10, 0.00935398508,
+2206 |       4.91626961e-10, 1, 1.5057589e-8, -0.00935398508, -1.50523309e-8, 0.99995625
+2207 |     ),
+2208 |     ["5"] = CFrame.new(
+2209 |       149.751587, 32.0248222, 396.567566, 1, -9.32486977e-10, -9.83117843e-7, 9.32469768e-10, 1,
+2210 |       -1.74096861e-8, 9.83117843e-7, 1.74096861e-8, 1
+2211 |     ),
+2212 |     ["6"] = CFrame.new(
+2213 |       -22.0458107, 32.0248222, 396.969849, 1, -2.52829269e-9, -0.00000480806057, 2.5279927e-9,
+2214 |       1, -6.23849417e-8, 0.00000480806057, 6.23849346e-8, 1
+2215 |     ),
+2216 |     ["7"] = CFrame.new(
+2217 |       -190.550629, 32.0248222, -256.015137, -0.999974549, 2.10321782e-9, -0.00713396119,
+2218 |       1.9429518e-9, 1, 2.2472145e-8, 0.00713396119, 2.24577121e-8, -0.999974549
+2219 |     ),
+2220 |     ["8"] = CFrame.new(
+2221 |       -350.46228, 32.0248222, -257.744568, -0.999974549, 1.4000926e-9, -0.00713396491,
+2222 |       8.73118577e-10, 1, 7.38714334e-8, 0.00713396491, 7.38633261e-8, -0.999974549
+2223 |     ),
+2224 |     ["9"] = CFrame.new(
+2225 |       -453.591156, 34.0249939, -257.027618, -0.999998748, -8.43386416e-10, 0.00159270153,
+2226 |       -7.50793372e-10, 1, 5.81364183e-8, -0.00159270153, 5.81351465e-8, -0.999998748
+2227 |     ),
+2228 |     ["10"] = CFrame.new(
+2229 |       -456.530273, 34.0249939, -282.747925, 0.999540269, 1.33926414e-9, 0.0303182304,
+2230 |       -2.93373881e-10, 1, -3.45015216e-8, -0.0303182304, 3.44767663e-8, 0.999540269
+2231 |     ),
+2232 |     ["11"] = CFrame.new(
+2233 |       -351.4133, 34.0249939, -283.345154, 0.999873936, 8.95602028e-8, 0.0158771873,
+2234 |       -9.031465e-8, 1, 4.6800352e-8, -0.0158771873, -4.82283973e-8, 0.999873936
+2235 |     ),
+2236 |     ["12"] = CFrame.new(
+2237 |       -193.819321, 34.0249939, -283.245453, 0.999609292, -8.39114223e-10, 0.0279510207,
+2238 |       4.85008755e-10, 1, 1.26755646e-8, -0.0279510207, -1.26570558e-8, 0.999609292
+2239 |     ),
+2240 |     ["13"] = CFrame.new(
+2241 |       -401.707642, 66.0249939, -442.865204, -0.00537203904, -4.19515516e-8, 0.999985576,
+2242 |       4.7715023e-8, 1, 4.22084874e-8, -0.999985576, 4.79410822e-8, -0.00537203904
+2243 |     ),
+2244 |     ["14"] = CFrame.new(
+2245 |       -347.766754, 66.0249939, -488.839142, 0.999925494, 1.46730379e-8, 0.0122051798,
+2246 |       -1.39327776e-8, 1, -6.07363333e-8, -0.0122051798, 6.05617601e-8, 0.999925494
+2247 |     ),
+2248 |     ["15"] = CFrame.new(
+2249 |       -28.4702816, 3.59891891, 2216.66064, -0.998063922, -8.91847374e-10, 0.0621965639,
+2250 |       -4.60541674e-11, 1, 1.36001468e-8, -0.0621965639, 1.35709515e-8, -0.998063922
+2251 |     ),
+2252 |   }
+2253 |   v30 = ""
+2254 |
+2255 |   Tab:AddTextbox({
+2256 |     Name = "「 House Number 」",
+2257 |     Default = "",
+2258 |     TextDisappear = false,
+2259 |     Callback = function(value86) v30 = value86 end,
+2260 |   })
+2261 |   Tab:AddButton({
+2262 |     Name = "Teleport",
+2263 |     Callback = function()
+2264 |       if v29[v30] then
+2265 |         players.LocalPlayer.Character.HumanoidRootPart.CFrame = v29[v30]
+2266 |       end
+2267 |     end,
+2268 |   })
+2269 |   Tab:AddSection({ Name = "「 Estate Teleport 」" })
+2270 |   Tab:AddParagraph("INFO", "From 1 to 3.")
+2271 |
+2272 |   v31 = {
+2273 |     ["1"] = CFrame.new(
+2274 |       -115.687431, 66.2337952, -417.203278, 0.0221967939, 5.19787626e-8, -0.999753594,
+2275 |       -3.58880428e-8, 1, 5.11947782e-8, 0.999753594, 3.47428397e-8, 0.0221967939
+2276 |     ),
+2277 |     ["2"] = CFrame.new(
+2278 |       232.989731, 34.2334824, 565.893677, -0.0238156542, 3.10974535e-8, 0.999716341,
+2279 |       7.64612906e-8, 1, -2.92847826e-8, -0.999716341, 7.57421645e-8, -0.0238156542
+2280 |     ),
+2281 |     ["3"] = CFrame.new(
+2282 |       -1948.07568, 30.8587303, 328.176727, -0.0203366019, -6.33049524e-8, 0.999793172,
+2283 |       -8.78909656e-9, 1, 6.3139268e-8, -0.999793172, -7.5032407e-9, -0.0203366019
+2284 |     ),
+2285 |   }
+2286 |   v32 = ""
+2287 |
+2288 |   Tab:AddTextbox({
+2289 |     Name = "「 Estate Number 」",
+2290 |     Default = "",
+2291 |     TextDisappear = false,
+2292 |     Callback = function(value87) v32 = value87 end,
+2293 |   })
+2294 |   Tab:AddButton({
+2295 |     Name = "Teleport",
+2296 |     Callback = function()
+2297 |       if v31[v32] then
+2298 |         players.LocalPlayer.Character.HumanoidRootPart.CFrame = v31[v32]
+2299 |       end
+2300 |     end,
+2301 |   })
+2302 |   Tab:AddSection({ Name = "「 Land Teleport 」" })
+2303 |   Tab:AddParagraph("INFO", "From 1 to 7.")
+2304 |
+2305 |   nigga3 = {
+2306 |     ["1"] = CFrame.new(
+2307 |       -100.879753, 2.99999928, 1054.12061, -0.999998748, -1.37503592e-10, 0.0015925467,
+2308 |       9.3459936e-12, 1, 9.22105272e-8, -0.0015925467, 9.22104277e-8, -0.999998748
+2309 |     ),
+2310 |     ["2"] = CFrame.new(
+2311 |       -733.235535, 2.99999928, 778.094177, -0.999998748, 1.55078103e-10, 0.00159254798,
+2312 |       -1.05088759e-11, 1, -1.03976127e-7, -0.00159254798, -1.03976014e-7, -0.999998748
+2313 |     ),
+2314 |     ["3"] = CFrame.new(
+2315 |       -229.576401, -1.43291104, 782.118652, -0.926597714, -5.01744779e-9, 0.376054138,
+2316 |       1.49785624e-8, 1, 5.02495467e-8, -0.376054138, 5.21938652e-8, -0.926597714
+2317 |     ),
+2318 |     ["4"] = CFrame.new(
+2319 |       625.827576, 74.0511475, -346.697083, 0.698911726, 7.24425107e-8, -0.715207934,
+2320 |       -9.28358617e-8, 1, 1.0568165e-8, 0.715207934, 5.90107305e-8, 0.698911726
+2321 |     ),
+2322 |     ["5"] = CFrame.new(
+2323 |       -896.691528, 2.99999976, -355.290314, 0.505748212, -8.38967207e-9, 0.86268115,
+2324 |       1.21577609e-11, 1, 9.71798642e-9, -0.86268115, -4.9043658e-9, 0.505748212
+2325 |     ),
+2326 |     ["6"] = CFrame.new(
+2327 |       249.178482, 18.6705513, -2310.73926, 0.99966228, -2.00141667e-10, -0.0259868745,
+2328 |       -2.7355942e-9, 1, -1.12934394e-7, 0.0259868745, 1.12967349e-7, 0.99966228
+2329 |     ),
+2330 |     ["7"] = CFrame.new(
+2331 |       1330.09033, 2.99999928, -216.597382, 0.0522867665, 8.91248604e-8, -0.998632133,
+2332 |       -3.00241454e-9, 1, 8.90897383e-8, 0.998632133, -1.65990677e-9, 0.0522867665
+2333 |     ),
+2334 |   }
+2335 |   landNumber = ""
+2336 |
+2337 |   Tab:AddTextbox({
+2338 |     Name = "「 Land Number 」",
+2339 |     Default = "",
+2340 |     TextDisappear = false,
+2341 |     Callback = function(value88) landNumber = value88 end,
+2342 |   })
+2343 |   Tab:AddButton({
+2344 |     Name = "Teleport",
+2345 |     Callback = function()
+2346 |       if nigga3[landNumber] then
+2347 |         players.LocalPlayer.Character.HumanoidRootPart.CFrame = nigga3[landNumber]
+2348 |       end
+2349 |     end,
+2350 |   })
+2351 |   Tab:AddSection({ Name = "「 Motel Teleport 」" })
+2352 |   Tab:AddParagraph("INFO", "From 1 to 5.")
+2353 |
+2354 |   nigga4 = {
+2355 |     ["1"] = CFrame.new(
+2356 |       259.981506, 4.39999628, 216.007904, -0.011467482, 6.10498532e-8, -0.999934256,
+2357 |       7.95256625e-8, 1, 6.01418506e-8, 0.999934256, -7.88307588e-8, -0.011467482
+2358 |     ),
+2359 |     ["2"] = CFrame.new(
+2360 |       222.031281, 4.39999628, 227.895966, -0.99992913, -1.91885086e-9, 0.0119031779,
+2361 |       -1.56727897e-9, 1, 2.95453066e-8, -0.0119031779, 2.9524557e-8, -0.99992913
+2362 |     ),
+2363 |     ["3"] = CFrame.new(
+2364 |       257.836212, 21.3999958, 222.567337, -0.00160894648, 6.06196679e-13, -0.999998689,
+2365 |       -1.20252949e-7, 1, 1.94087024e-10, 0.999998689, 1.20253105e-7, -0.00160894648
+2366 |     ),
+2367 |     ["4"] = CFrame.new(
+2368 |       220.946899, 21.3999958, 228.133514, -0.999898076, 8.74138664e-8, -0.0142763089,
+2369 |       8.61747012e-8, 1, 8.74138664e-8, 0.0142763089, 8.61747012e-8, -0.999898076
+2370 |     ),
+2371 |     ["5"] = CFrame.new(
+2372 |       158.500214, 21.3999958, 228.216614, -0.999190211, -3.59000367e-8, -0.0402359776,
+2373 |       -3.73473377e-8, 1, 3.52187222e-8, 0.0402359776, 3.669291e-8, -0.999190211
+2374 |     ),
+2375 |   }
+2376 |   motelNumber = ""
+2377 |
+2378 |   Tab:AddTextbox({
+2379 |     Name = "「 Motel Number 」",
+2380 |     Default = "",
+2381 |     TextDisappear = false,
+2382 |     Callback = function(value89) motelNumber = value89 end,
+2383 |   })
+2384 |   Tab:AddButton({
+2385 |     Name = "Teleport",
+2386 |     Callback = function()
+2387 |       if nigga4[motelNumber] then
+2388 |         players.LocalPlayer.Character.HumanoidRootPart.CFrame = nigga4[motelNumber]
+2389 |       end
+2390 |     end,
+2391 |   })
+2392 |   Tab:AddSection({ Name = "「 Apartment Teleport 」" })
+2393 |   Tab:AddParagraph("INFO", "From 1 to 2.")
+2394 |
+2395 |   nigga5 = {
+2396 |     ["1"] = CFrame.new(
+2397 |       -35.3365974, 18.9999981, -124.835403, 0.999921143, 4.02309991e-10, -0.0125567811,
+2398 |       -2.89913343e-10, 1, 8.95289265e-9, 0.0125567811, -8.94854679e-9, 0.999921143
+2399 |     ),
+2400 |     ["2"] = CFrame.new(
+2401 |       -36.4522476, 34.9999962, -126.303703, 0.999198496, -7.94987827e-8, -0.0400294363,
+2402 |       8.23755784e-8, 1, 7.02176735e-8, 0.0400294363, -7.34588426e-8, 0.999198496
+2403 |     ),
+2404 |   }
+2405 |   apartmentNumber = ""
+2406 |
+2407 |   Tab:AddTextbox({
+2408 |     Name = "「 Apartment Number 」",
+2409 |     Default = "",
+2410 |     TextDisappear = false,
+2411 |     Callback = function(value90) apartmentNumber = value90 end,
+2412 |   })
+2413 |   Tab:AddButton({
+2414 |     Name = "Teleport",
+2415 |     Callback = function()
+2416 |       if nigga5[apartmentNumber] then
+2417 |         players.LocalPlayer.Character.HumanoidRootPart.CFrame = nigga5[apartmentNumber]
+2418 |       end
+2419 |     end,
+2420 |   })
+2421 |   Tab:AddParagraph("INFO", "From 1 to 1.")
+2422 |   Tab:AddSection({ Name = "「 Landmark Teleport 」" })
+2423 |
+2424 |   nigga6 = {
+2425 |     ["1"] = CFrame.new(
+2426 |       486.959167, 3.02499938, 394.383301, 0.0325534157, 3.97479809e-8, -0.999469995,
+2427 |       -1.93179606e-9, 1, 3.9706137e-8, 0.999469995, 6.38201714e-10, 0.0325534157
+2428 |     ),
+2429 |   }
+2430 |   landmarkNumber = ""
+2431 |
+2432 |   Tab:AddTextbox({
+2433 |     Name = "「 Landmark Number 」",
+2434 |     Default = "",
+2435 |     TextDisappear = false,
+2436 |     Callback = function(value91) landmarkNumber = value91 end,
+2437 |   })
+2438 |   Tab:AddButton({
+2439 |     Name = "Teleport",
+2440 |     Callback = function()
+2441 |       if nigga6[landmarkNumber] then
+2442 |         players.LocalPlayer.Character.HumanoidRootPart.CFrame = nigga6[landmarkNumber]
+2443 |       end
+2444 |     end,
+2445 |   })
+2446 |   Tab = window:MakeTab({
+2447 |     Name = "「 Car/Boat/Bike 」",
+2448 |     Icon = "rbxassetid://7734021680",
+2449 |     PremiumOnly = false,
+2450 |   })
+2451 |   Tab:AddSection({ Name = "「 Extra Speed Car/Boat 」" })
+2452 |
+2453 |   localPlayer6 = players.LocalPlayer
+2454 |   value11 = nil
+2455 |
+2456 |   function f4(title2, text2)
+2457 |     starterGui:SetCore("SendNotification", {
+2458 |       Title = title2,
+2459 |       Text = text2,
+2460 |       Duration = 5,
+2461 |       Button1 = "Ok",
+2462 |       Icon = icon,
+2463 |     })
+2464 |   end
+2465 |
+2466 |   icon = "rbxassetid://130069738634749"
+2467 |
+2468 |   function findFirstChild10(p16)
+2469 |     if not p16 or p16 == "" then
+2470 |       f4("XY Team", "Please enter a value!")
+2471 |       return
+2472 |     end
+2473 |
+2474 |     local v91 = tonumber(p16)
+2475 |
+2476 |     if not v91 then
+2477 |       f4("XY Team", "Invalid value! Please enter a number.")
+2478 |       return
+2479 |     end
+2480 |
+2481 |     if v91 < 0 or v91 > 100000000000000000000 then
+2482 |       f4("XY Team", "Enter a valid value")
+2483 |       return
+2484 |     end
+2485 |
+2486 |     local vehicles = workspace:FindFirstChild("Vehicles")
+2487 |
+2488 |     if not vehicles then
+2489 |       return
+2490 |     end
+2491 |
+2492 |     local findFirstChild29 = vehicles:FindFirstChild(localPlayer6.Name .. "Car")
+2493 |
+2494 |     if not findFirstChild29 then
+2495 |       f4("XY Team", "You don't have a car!")
+2496 |       return
+2497 |     end
+2498 |
+2499 |     local vehicleSeat
+2500 |
+2501 |     if findFirstChild29:FindFirstChild("Seats") then
+2502 |       vehicleSeat = findFirstChild29.Seats:FindFirstChild("VehicleSeat")
+2503 |     end
+2504 |
+2505 |     if not vehicleSeat then
+2506 |       vehicleSeat = findFirstChild29:FindFirstChild("Seats")
+2507 |         and findFirstChild29.Seats:FindFirstChild("VehicleSeat")
+2508 |     end
+2509 |
+2510 |     if not vehicleSeat then
+2511 |       f4("XY Team", "PLEASE REPORT IT!")
+2512 |       return
+2513 |     end
+2514 |
+2515 |     local topSpeed = vehicleSeat:FindFirstChild("TopSpeed")
+2516 |
+2517 |     if topSpeed and topSpeed:IsA("NumberValue") then
+2518 |       topSpeed.Value = v91
+2519 |     end
+2520 |
+2521 |     local maxSpeed = vehicleSeat:FindFirstChild("MaxSpeed")
+2522 |
+2523 |     if maxSpeed and maxSpeed:IsA("NumberValue") then
+2524 |       maxSpeed.Value = v91
+2525 |     end
+2526 |
+2527 |     local turbo = vehicleSeat:FindFirstChild("Turbo")
+2528 |
+2529 |     if turbo and turbo:IsA("StringValue") then
+2530 |       turbo.Value = tostring(v91)
+2531 |     end
+2532 |
+2533 |     local rturbo = vehicleSeat:FindFirstChild("RTurbo")
+2534 |
+2535 |     if rturbo and rturbo:IsA("NumberValue") then
+2536 |       rturbo.Value = v91
+2537 |     end
+2538 |
+2539 |     f4("XY Team", "changed to: " .. v91)
+2540 |   end
+2541 |
+2542 |   Tab:AddTextbox({
+2543 |     Name = "「 Speed 3 in 1 (no Gamepass) 」",
+2544 |     Default = "",
+2545 |     TextDisappear = true,
+2546 |     Callback = function(value92) value11 = value92 end,
+2547 |   })
+2548 |   Tab:AddButton({ Name = "Change", Callback = function() findFirstChild10(value11) end })
+[2549-2790 omitted] Disruption of vehicles and mounts
+2791 |   Tab:AddSection({ Name = "「 Radio Music 」" })
+2792 |
+2793 |   v33 = ""
+2794 |
+2795 |   Tab:AddTextbox({
+2796 |     Name = "「 Radio Song ID 」",
+2797 |     Default = "",
+2798 |     TextDisappear = false,
+2799 |     Callback = function(value100) v33 = value100 end,
+2800 |   })
+2801 |   Tab:AddButton({
+2802 |     Name = "Play Song",
+2803 |     Callback = function()
+2804 |       if v33 == "" then
+2805 |         return
+2806 |       end
+2807 |
+2808 |       local localPlayer30 = players.LocalPlayer
+2809 |       local v93 = localPlayer30:WaitForChild("Backpack")
+2810 |       local v94 = localPlayer30.Character or localPlayer30.CharacterAdded:Wait()
+2811 |       local humanoid9 = v94:WaitForChild("Humanoid")
+2812 |
+2813 |       local function getBoombox()
+2814 |         return v93:FindFirstChild("Boombox") or v94:FindFirstChild("Boombox")
+2815 |       end
+2816 |
+2817 |       if not getBoombox() then
+2818 | [omitted] Server or synthetic interaction
+2819 |           "PickingTools", "Boombox",
+2820 |         }))
+2821 |       end
+2822 |
+2823 |       local waitForChild11 = v93:WaitForChild("Boombox", 5)
+2824 |
+2825 |       if waitForChild11 then
+2826 |         humanoid9:EquipTool(waitForChild11)
+2827 |       end
+2828 |
+2829 |       args = { "ToolMusicText", v33 }
+2830 |       local playerToolEvent = replicatedStorage:WaitForChild("RE")
+2831 |         :WaitForChild("PlayerToolEvent")
+2832 |
+2833 |       if playerToolEvent then
+2834 | [omitted] Server or synthetic interaction
+2835 |       end
+2836 |     end,
+2837 |   })
+2838 |
+2839 |   v34 = {
+2840 |     ["Fligru & Witti - DOSC"] = 135675751098770,
+2841 |     ["Gaz gaz gaz policja goni nas"] = 103722026186207,
+2842 |     Pryzmat = 123512437650780,
+2843 |     Vivalavida = 138146600644510,
+2844 |     ["Sobel - Kochasz?"] = 118956178693000,
+2845 |     ["Boks stop btkey Vixa"] = 85182733163715,
+2846 |     ["Ty i Ja Vixa"] = 100100513266930,
+2847 |     ["Nie widzisz mnie"] = 101911861939400,
+2848 |     Verba = 121150743044940,
+2849 |     ["Ostatnia nocka"] = 97830350531476,
+2850 |     ["Odgadnij moje sny"] = 132664527096990,
+2851 |     ["Nie daj zyciu sie"] = 91497324146586,
+2852 |     BEJBE = 92255134063806,
+2853 |     ["Czarne Oczy"] = 123732222551250,
+2854 |     ["Egzotyczne Dziwki"] = 109451104937827,
+2855 |     Dotyk = 80283262789278,
+2856 |     ["Akcent - Gwiazda (Hardstyle)"] = 112936707379500,
+2857 |     ["Deszcz Pieniedzy"] = 110741134957700,
+2858 |     ["Ale zanim pojde"] = 107903472079420,
+2859 |     ["Katowice Noca"] = 122149674775330,
+2860 |     ["W snach"] = 91762328956311,
+2861 |     ["Posluchaj mala"] = 9325768029246400,
+2862 |     Patolove = 102336373420024,
+2863 |     ["Szon Lover"] = 71036945862923,
+2864 |     Czinklaczento = 120116907663610,
+2865 |     ["Z toba"] = 135169286737601,
+2866 |     BFF = 133187958926560,
+2867 |     ["Tu cie mam"] = 137277734586950,
+2868 |     Afterparty = 124345798028280,
+2869 |     ["Wygryw anthem"] = 84327073725789,
+2870 |     ["Piwko nie mozna - Show"] = 119274127658070,
+2871 |     ["Ile czasu nam"] = 75919534503419,
+2872 |     ["1dayinla"] = 98026976351792,
+2873 |     ["Nie musze pamietac"] = 86946303530939,
+2874 |     ["Zabieram cie na chate"] = 106670515208405,
+2875 |   }
+2876 |   Tab:AddDropdown({
+2877 |     Name = "「 Polish Songs 」",
+2878 |     Default = "",
+2879 |     Options = {
+2880 |       "Fligru & Witti - DOSC", "Gaz gaz gaz policja goni nas", "Pryzmat", "Vivalavida",
+2881 |       "Sobel - Kochasz?", "Boks stop btkey Vixa", "Ty i Ja Vixa", "Nie widzisz mnie", "Verba",
+2882 |       "Ostatnia nocka", "Odgadnij moje sny", "Nie daj zyciu sie", "BEJBE", "Czarne Oczy",
+2883 |       "Egzotyczne Dziwki", "Dotyk", "Akcent - Gwiazda (Hardstyle)", "Deszcz Pieniedzy",
+2884 |       "Ale zanim pojde", "Katowice Noca", "W snach", "Posluchaj mala", "Patolove", "Szon Lover",
+2885 |       "Czinklaczento", "Z toba", "BFF", "Tu cie mam", "Afterparty", "Wygryw anthem",
+2886 |       "Piwko nie mozna - Show", "Ile czasu nam", "1dayinla", "Nie musze pamietac",
+2887 |       "Zabieram cie na chate",
+2888 |     },
+2889 |     Callback = function(value101)
+2890 |       local v95 = v34[value101]
+2891 |
+2892 |       if not v95 then
+2893 |         return
+2894 |       end
+2895 |
+2896 |       local localPlayer31 = players.LocalPlayer
+2897 |       local v96 = localPlayer31:WaitForChild("Backpack")
+2898 |       local v97 = localPlayer31.Character or localPlayer31.CharacterAdded:Wait()
+2899 |       local humanoid10 = v97:WaitForChild("Humanoid")
+2900 |
+2901 |       local function getBoombox2()
+2902 |         return v96:FindFirstChild("Boombox") or v97:FindFirstChild("Boombox")
+2903 |       end
+2904 |
+2905 |       if not getBoombox2() then
+2906 | [omitted] Server or synthetic interaction
+2907 |           "PickingTools", "Boombox",
+2908 |         }))
+2909 |       end
+2910 |
+2911 |       local waitForChild12 = v96:WaitForChild("Boombox", 5)
+2912 |
+2913 |       if waitForChild12 then
+2914 |         humanoid10:EquipTool(waitForChild12)
+2915 |       end
+2916 |
+2917 |       args = { "ToolMusicText", v95 }
+2918 |       local playerToolEvent2 = replicatedStorage:WaitForChild("RE")
+2919 |         :WaitForChild("PlayerToolEvent")
+2920 |
+2921 |       if playerToolEvent2 then
+2922 | [omitted] Server or synthetic interaction
+2923 |       end
+2924 |     end,
+2925 |   })
+2926 |   v35 = {
+2927 |     Hollywood = 81495562539173,
+2928 |     ["Loud Phonk"] = 16190756998,
+2929 |     ["Scary Phonk"] = 13530437708,
+2930 |     ["Flex Phonk"] = 103965834613926,
+2931 |     ["67 Phonk"] = 112214814544630,
+2932 |     ["Winter Phonk"] = 137723036891450,
+2933 |     ["Crystal Phonk"] = 132367259509030,
+2934 |     ["Edit Phonk"] = 115491312021930,
+2935 |     ["Chwyku Phonk"] = 80796352391107,
+2936 |     ["Hell Phonk"] = 125106989226648,
+2937 |     ["Alvoeado Sinistra Phonk"] = 116440470492600,
+2938 |     ["Metamorphosis Phonk"] = 15689451063,
+2939 |     ["In Ohio Phonk"] = 13530438676,
+2940 |     ["Porsche Phonk"] = 71704299912964,
+2941 |     ["Ritual Phonk"] = 115175275895590,
+2942 |     ["City Lights Phonk"] = 130020237868400,
+2943 |     ["F40 Phonk"] = 106487735936050,
+2944 |   }
+2945 |
+2946 |   Tab:AddDropdown({
+2947 |     Name = "「 Phonk Songs 」",
+2948 |     Default = "",
+2949 |     Options = {
+2950 |       "Hollywood", "Loud Phonk", "Scary Phonk", "67 Phonk", "Winter Phonk", "Crystal Phonk",
+2951 |       "Edit Phonk", "Chwyku Phonk", "Hell Phonk", "Alvoeado Sinistra Phonk",
+2952 |       "Metamorphosis Phonk", "In Ohio Phonk", "Porsche Phonk", "Ritual Phonk",
+2953 |       "City Lights Phonk", "F40 Phonk",
+2954 |     },
+2955 |     Callback = function(value102)
+2956 |       local v98 = v35[value102]
+2957 |
+2958 |       if not v98 then
+2959 |         return
+2960 |       end
+2961 |
+2962 |       local localPlayer32 = players.LocalPlayer
+2963 |       local v99 = localPlayer32:WaitForChild("Backpack")
+2964 |       local v100 = localPlayer32.Character or localPlayer32.CharacterAdded:Wait()
+2965 |       local humanoid11 = v100:WaitForChild("Humanoid")
+2966 |
+2967 |       local function getBoombox3()
+2968 |         return v99:FindFirstChild("Boombox") or v100:FindFirstChild("Boombox")
+2969 |       end
+2970 |
+2971 |       if not getBoombox3() then
+2972 | [omitted] Server or synthetic interaction
+2973 |           "PickingTools", "Boombox",
+2974 |         }))
+2975 |       end
+2976 |
+2977 |       local waitForChild13 = v99:WaitForChild("Boombox", 5)
+2978 |
+2979 |       if waitForChild13 then
+2980 |         humanoid11:EquipTool(waitForChild13)
+2981 |       end
+2982 |
+2983 |       args = { "ToolMusicText", v98 }
+2984 |       local playerToolEvent3 = replicatedStorage:WaitForChild("RE")
+2985 |         :WaitForChild("PlayerToolEvent")
+2986 |
+2987 |       if playerToolEvent3 then
+2988 | [omitted] Server or synthetic interaction
+2989 |       end
+2990 |     end,
+2991 |   })
+2992 |   Tab:AddSection({ Name = "「 Car Teleport 」" })
+2993 |
+2994 |   value12 = nil
+2995 |   RegisterDropdown((Tab:AddDropdown({
+2996 |     Name = "「 Select Person 」",
+2997 |     Default = "",
+2998 |     Options = getgenv().SharedPlayersList,
+2999 |     Callback = function(value103)
+3000 |       value12 = value103
+3001 |       getgenv().SharedChasingPlayer = value103
+3002 |     end,
+3003 |   })))
+3004 |
+3005 |   Tab:AddButton({
+3006 |     Name = "Teleport to car",
+3007 |     Callback = function()
+3008 |       if not value12 or value12 == "" then
+3009 |         return
+3010 |       end
+3011 |
+3012 |       local findFirstChild30 = players:FindFirstChild(value12)
+3013 |
+3014 |       if findFirstChild30 then
+3015 |         local vehicles2 = workspace:FindFirstChild("Vehicles")
+3016 |
+3017 |         if vehicles2 then
+3018 |           local findFirstChild31 = vehicles2:FindFirstChild(findFirstChild30.Name .. "Car")
+3019 |
+3020 |           if findFirstChild31 and findFirstChild31:IsA("Model") then
+3021 |             local primaryPart = findFirstChild31.PrimaryPart
+3022 |               or findFirstChild31:FindFirstChild("PrimaryPart")
+3023 |
+3024 |             if primaryPart then
+3025 |               players.LocalPlayer.Character:SetPrimaryPartCFrame(primaryPart.CFrame
+3026 |                 + Vector3.new(0, 5, 0))
+3027 |               starterGui:SetCore("SendNotification", {
+3028 |                 Title = "XY Team",
+3029 |                 Text = "Teleported to vehicle: " .. findFirstChild30.Name .. " Car",
+3030 |                 Duration = 3,
+3031 |                 Icon = "rbxassetid://130069738634749",
+3032 |               })
+3033 |             end
+3034 |           else
+3035 |             starterGui:SetCore("SendNotification", {
+3036 |               Title = "XY Team",
+3037 |               Text = "Vehicle not found: " .. findFirstChild30.Name .. " Car",
+3038 |               Duration = 3,
+3039 |               Icon = "rbxassetid://130069738634749",
+3040 |             })
+3041 |           end
+3042 |         end
+3043 |       end
+3044 |     end,
+3045 |   })
+3046 |   Tab:AddSection({ Name = "「 Car Function 」" })
+3047 |
+3048 |   function f5(text3)
+3049 |     starterGui:SetCore("SendNotification", {
+3050 |       Title = "XY Team",
+3051 |       Text = text3,
+3052 |       Duration = 3,
+3053 |       Icon = "rbxassetid://130069738634749",
+3054 |     })
+3055 |   end
+3056 |
+3057 |   v36 = false
+3058 |
+3059 |   function f14()
+3060 |     spawn(function()
+3061 |       while v36 do
+3062 |         for i10 = 0, 1, 0.01 do
+3063 |           if not v36 then
+3064 |             break
+3065 |           end
+3066 |
+3067 |           local color = Color3.fromHSV(i10, 1, 1)
+3068 |           players
+3069 |             .LocalPlayer
+3070 | [omitted] Server or synthetic interaction
+3071 |           task.wait(0.03)
+3072 |         end
+3073 |       end
+3074 |     end)
+3075 |   end
+3076 |
+3077 |   Tab:AddToggle({
+3078 |     Name = "「 RGB Car (ONLY GAMEPASS!) 」",
+3079 |     Default = false,
+3080 |     Callback = function(value104)
+3081 |       if value104 and not v36 then
+3082 |         v36 = true
+3083 |         f5("RGB Car enabled!")
+3084 |         f14()
+3085 |       elseif not value104 and v36 then
+3086 |         v36 = false
+3087 |         f5("RGB Car disabled!")
+3088 |       end
+3089 |     end,
+3090 |   })
+3091 |   object = replicatedStorage
+3092 |   remotes = object:WaitForChild("Remotes")
+3093 |   value13 = false
+3094 |   value14 = false
+3095 |   value15 = false
+3096 |   value16 = false
+3097 |   value17 = false
+3098 |
+3099 |   Tab:AddToggle({
+3100 |     Name = "「 Auto Flip Vehicle 」",
+3101 |     Default = false,
+3102 |     Callback = function(value105)
+3103 |       value13 = value105
+3104 |       task.spawn(function()
+3105 |         while value13 do
+3106 | [omitted] Server or synthetic interaction
+3107 |           task.wait(1)
+3108 |         end
+3109 |       end)
+3110 |     end,
+3111 |   })
+3112 |   Tab:AddToggle({
+3113 |     Name = "「 Auto Hazard Lights 」",
+3114 |     Default = false,
+3115 |     Callback = function(value106)
+3116 |       value14 = value106
+3117 |       task.spawn(function()
+3118 |         while value14 do
+3119 | [omitted] Server or synthetic interaction
+3120 |           task.wait(1)
+3121 |         end
+3122 |       end)
+3123 |     end,
+3124 |   })
+3125 |   Tab:AddToggle({
+3126 |     Name = "「 Auto Head Lights 」",
+3127 |     Default = false,
+3128 |     Callback = function(value107)
+3129 |       value15 = value107
+3130 |       task.spawn(function()
+3131 |         while value15 do
+3132 | [omitted] Server or synthetic interaction
+3133 |           task.wait(1)
+3134 |         end
+3135 |       end)
+3136 |     end,
+3137 |   })
+3138 |   Tab:AddToggle({
+3139 |     Name = "「 Auto Wheel Texture 」",
+3140 |     Default = false,
+3141 |     Callback = function(value108)
+3142 |       value16 = value108
+3143 |       task.spawn(function()
+3144 |         while value16 do
+3145 | [omitted] Server or synthetic interaction
+3146 |           task.wait(1)
+3147 |         end
+3148 |       end)
+3149 |     end,
+3150 |   })
+3151 |   Tab:AddToggle({
+3152 |     Name = "「 Auto Suspension 」",
+3153 |     Default = false,
+3154 |     Callback = function(value109)
+3155 |       value17 = value109
+3156 |       task.spawn(function()
+3157 |         while value17 do
+3158 | [omitted] Server or synthetic interaction
+3159 |           task.wait(1)
+3160 |         end
+3161 |       end)
+3162 |     end,
+3163 |   })
+3164 |   Tab = window:MakeTab({
+3165 |     Name = "「 Teleport 」",
+3166 |     Icon = "rbxassetid://7734021680",
+3167 |     PremiumOnly = false,
+3168 |   })
+3169 |   Tab:AddSection({ Name = "「 Teleport Location 」" })
+3170 |   Tab:AddDropdown({
+3171 |     Name = "「 Teleport to Secret Location 」",
+3172 |     Options = {
+3173 |       "Secret place on the beach", "Secret Location", "Secret 1", "Secret 2 (Mansion)",
+3174 |       "Secret 3 (police station)", "Secret Room in Workshop", "Secret Room 2", "Limbo platform",
+3175 |       "X-ray", "Inside the X-RAY", "Under the boat", "Under the start",
+3176 |     },
+3177 |     Callback = function(value110)
+3178 |       local cframe11 = ({
+3179 |         ["Secret place on the beach"] = CFrame.new(-279, 22, 1116),
+3180 |         ["Secret Location"] = CFrame.new(505, -75, 143),
+3181 |         ["Secret 1"] = CFrame.new(223.24, -37.59, -153.5),
+3182 |         ["Secret 2 (Mansion)"] = CFrame.new(-350.31, 45.38, -123.73),
+3183 |         ["Secret 3 (police station)"] = CFrame.new(-151.79, 22.57, 7.77),
+3184 |         ["Secret Room in Workshop"] = CFrame.new(0, 4, -495),
+3185 |         ["Secret Room 2"] = CFrame.new(-343, 4, -613),
+3186 |         ["Limbo platform"] = CFrame.new(17.99, -28.77, -61.85),
+3187 |         ["X-ray"] = CFrame.new(-349, 4.43, 98),
+3188 |         ["Inside the X-RAY"] = CFrame.new(-57.21, -11.81, 109.71),
+3189 |         ["Under the boat"] = CFrame.new(-108.22, 0.31, 873.85),
+3190 |         ["Under the start"] = CFrame.new(-26, -8.49, 14),
+3191 |       })[value110]
+3192 |
+3193 |       if cframe11 then
+3194 |         players.LocalPlayer.Character.HumanoidRootPart.CFrame = cframe11
+3195 |       end
+3196 |     end,
+3197 |   })
+3198 |   Tab:AddSection({ Name = "「 More Soon! 」" })
+3199 |
+3200 |   local localPlayer33 = players.LocalPlayer
+3201 |   localPlayer33:WaitForChild("Backpack")
+3202 |
+3203 |   if not localPlayer33.Character then
+3204 |     localPlayer33.CharacterAdded:Wait()
+3205 |   end
+3206 |
+3207 |   Tab = window:MakeTab({
+3208 |     Name = "「 Toggle Core 」",
+3209 |     Icon = "rbxassetid://7734021680",
+3210 |     PremiumOnly = false,
+3211 |   })
+3212 |   Tab:AddSection({ Name = "「 Items Toggle 」" })
+3213 |
+3214 |   localPlayer7 = players.LocalPlayer
+3215 |   v37 = localPlayer7.Character or localPlayer7.CharacterAdded:Wait()
+3216 |
+3217 |   function getChildren(instance7, p19)
+3218 |     for _, value111 in ipairs(instance7:GetChildren()) do
+3219 |       if value111.Name == p19 then
+3220 |         return value111
+3221 |       end
+3222 |     end
+3223 |
+3224 |     return nil
+3225 |   end
+3226 |
+3227 |   v38 = localPlayer7.Backpack
+3228 |
+3229 |   function f6(title3, text4, p20, icon2)
+3230 |     starterGui:SetCore("SendNotification", {
+3231 |       Title = title3,
+3232 |       Text = text4,
+3233 |       Duration = p20 or 5,
+3234 |       Button1 = "OK",
+3235 |       Icon = icon2,
+3236 |     })
+3237 |   end
+3238 |
+3239 |   v39 = false
+3240 |
+3241 |   function f7()
+3242 |     if instance3 and instance3.Parent == v37 then
+3243 |       pcall(function() instance3.Parent = v38 end)
+3244 |     end
+3245 |
+3246 |     instance3 = nil
+3247 |   end
+3248 |
+3249 |   instance3 = nil
+3250 |   key2 = nil
+3251 |
+3252 |   function waitForChild2(p21)
+3253 |     local waitForChild14 = replicatedStorage:WaitForChild("RE", 5)
+3254 |
+3255 |     if not waitForChild14 then
+3256 |       return
+3257 |     end
+3258 |
+3259 |     local findFirstChild32 = waitForChild14:FindFirstChild("1Too1l")
+3260 |
+3261 |     if not findFirstChild32 then
+3262 |       return
+3263 |     end
+3264 |
+3265 |     local function invokeServer3()
+3266 | [omitted] Server or synthetic interaction
+3267 |     end
+3268 |
+3269 |     args = { "PickingTools", p21 }
+3270 |   end
+3271 |
+3272 |   function f15(p22)
+3273 |     instance3 = getChildren(v37, p22)
+3274 |
+3275 |     if instance3 then
+3276 |       return true
+3277 |     end
+3278 |
+3279 |     instance3 = getChildren(v38, p22)
+3280 |
+3281 |     if instance3 then
+3282 |       if pcall(function() instance3.Parent = v37 end) then
+3283 |         return true
+3284 |       end
+3285 |     end
+3286 |
+3287 |     waitForChild2(p22)
+3288 |     task.wait(0.3)
+3289 |     instance3 = getChildren(v38, p22) or getChildren(v37, p22)
+3290 |
+3291 |     if instance3 then
+3292 |       pcall(function() instance3.Parent = v37 end)
+3293 |       return true
+3294 |     end
+3295 |
+3296 |     return false
+3297 |   end
+3298 |
+3299 |   function f9()
+3300 |     if v39 then
+3301 |       return
+3302 |     end
+3303 |
+3304 |     task.wait(0.3)
+3305 |     local setColor
+3306 |
+3307 |     if not pcall(function()
+3308 |       setColor = localPlayer7.PlayerGui.ToolGui.ToolSettings.Settings.PropsColor.SetColor
+3309 |     end) or not setColor then
+3310 |       f6("XY Team", "Internet Problems!", 5, "rbxassetid://130069738634749")
+3311 |       f7()
+3312 |       return
+3313 |     end
+3314 |
+3315 |     v39 = true
+3316 |     task.spawn(function()
+3317 |       local v101 = 0
+3318 |
+3319 |       while v39 do
+3320 |         local color2 = Color3.fromHSV(v101 / 360, 1, 1)
+3321 |
+3322 | [omitted] Server or synthetic interaction
+3323 | [omitted] Server or synthetic interaction
+3324 | [omitted] Server or synthetic interaction
+3325 |         end
+3326 |
+3327 |         v101 = (v101 + 1) % 360
+3328 |         task.wait(0.02)
+3329 |       end
+3330 |     end)
+3331 |   end
+3332 |
+3333 |   function f8()
+3334 |     v39 = false
+3335 |     f7()
+3336 |   end
+3337 |
+3338 |   localPlayer7.CharacterAdded:Connect(function(p23)
+3339 |     v37 = p23
+3340 |     v38 = localPlayer7.Backpack
+3341 |
+3342 |     if key2 then
+3343 |       if not f15(key2) then
+3344 |         f6(
+3345 |           "XY Team", "You don't have " .. key2 .. " – requesting it...", 5,
+3346 |           "rbxassetid://130069738634749"
+3347 |         )
+3348 |
+3349 |         if toggles[key2] then
+3350 |           toggles[key2]:Set(false)
+3351 |         end
+3352 |
+3353 |         key2 = nil
+3354 |       else
+3355 |         f9()
+3356 |       end
+3357 |     end
+3358 |   end)
+3359 |   v40 = {}
+3360 |
+3361 |   local function f26(key3)
+3362 |     v40[key3] = Tab:AddToggle({
+3363 |       Name = "RGB " .. key3,
+3364 |       Default = false,
+3365 |       Callback = function(value112)
+3366 |         if value112 then
+3367 |           if key2 and key2 ~= key3 then
+3368 |             v40[key2]:Set(false)
+3369 |           end
+3370 |
+3371 |           if not f15(key3) then
+3372 |             f6(
+3373 |               "XY Team", "You don't have " .. key3 .. " – requesting it...", 5,
+3374 |               "rbxassetid://130069738634749"
+3375 |             )
+3376 |             v40[key3]:Set(false)
+3377 |             return
+3378 |           end
+3379 |
+3380 |           key2 = key3
+3381 |           f9()
+3382 |         elseif key2 == key3 then
+3383 |           f8()
+3384 |           key2 = nil
+3385 |         end
+3386 |       end,
+3387 |     })
+3388 |   end
+3389 |
+3390 |   for _, value113 in ipairs({
+3391 |     "Boombox", "Megaphone", "BrushAndPalette", "Cupcake", "Lipstick", "MuffinBlueBerry",
+3392 |     "PaintRoller", "PowderCompactBrush", "SprayCan", "CakePink", "Bow", "Donut", "HorseBrush",
+3393 |     "FoamFinger", "GlowingBatons",
+3394 |   }) do
+3395 |     f26(value113)
+3396 |   end
+3397 |
+3398 |   Tab = window:MakeTab({
+3399 |     Name = "「 People 」",
+3400 |     Icon = "rbxassetid://7734021680",
+3401 |     PremiumOnly = false,
+3402 |   })
+[3403-4147 omitted] Actions targeting other players
+4148 |   Tab:AddSection({ Name = "「 View 」" })
+4149 |
+4150 |   v43 = false
+4151 |   v44 = nil
+4152 |   connect3 = nil
+4153 |
+4154 |   function f16(p30)
+4155 |     if p30 and typeof(p30) == "RBXScriptConnection" then
+4156 |       p30:Disconnect()
+4157 |     end
+4158 |   end
+4159 |
+4160 |   function toggleView(p31)
+4161 |     v43 = p31
+4162 |
+4163 |     if p31 then
+4164 |       if v44 then
+4165 |         local v122 = v44
+4166 |
+4167 |         if v122 then
+4168 |           workspaceService.CurrentCamera.CameraSubject = v122.Character
+4169 |           f16(connect3)
+4170 |           connect3 = v122.CharacterAdded:Connect(function(p32)
+4171 |             workspaceService.CurrentCamera.CameraSubject = p32
+4172 |           end)
+4173 |           sanderXYUI:MakeNotification({
+4174 |             Name = "View",
+4175 |             Content = "You're watching: " .. v122.Name,
+4176 |             Image = "rbxassetid://4483345998",
+4177 |             Time = 6,
+4178 |           })
+4179 |         else
+4180 |           print(".")
+4181 |           v43 = false
+4182 |         end
+4183 |       else
+4184 |         print(".")
+4185 |         v43 = false
+4186 |       end
+4187 |     else
+4188 |       f16(connect3)
+4189 |       connect3 = nil
+4190 |       local localPlayer38 = players.LocalPlayer
+4191 |
+4192 |       if localPlayer38 and localPlayer38.Character then
+4193 |         workspaceService.CurrentCamera.CameraSubject = localPlayer38.Character
+4194 |       end
+4195 |     end
+4196 |   end
+4197 |
+4198 |   function findPlayerByPartialNameOrNickname(text6)
+4199 |     local lower = text6:sub(1, 2):lower()
+4200 |
+4201 |     for _, value127 in ipairs(players:GetPlayers()) do
+4202 |       if value127.Name:lower():sub(1, 2) == lower
+4203 |         or value127.DisplayName and value127.DisplayName:lower():sub(1, 2) == lower then
+4204 |         return value127
+4205 |       end
+4206 |     end
+4207 |
+4208 |     return nil
+4209 |   end
+4210 |
+4211 |   Tab:AddTextbox({
+4212 |     Name = "Player Name :",
+4213 |     Default = "",
+4214 |     TextDisappear = true,
+4215 |     Callback = function(value128)
+4216 |       v44 = findPlayerByPartialNameOrNickname(value128)
+4217 |
+4218 |       if v44 then
+4219 |         print("." .. v44.Name)
+4220 |
+4221 |         if v43 then
+4222 |           toggleView(false)
+4223 |           toggleView(true)
+4224 |         end
+4225 |       else
+4226 |         print(".")
+4227 |
+4228 |         if v43 then
+4229 |           toggleView(false)
+4230 |         end
+4231 |       end
+4232 |     end,
+4233 |   })
+4234 |   Tab:AddToggle({
+4235 |     Name = "View",
+4236 |     Default = false,
+4237 |     Callback = function(value129)
+4238 |       v43 = value129
+4239 |       toggleView(value129)
+4240 |     end,
+4241 |   })
+4242 |   Tab:AddSection({ Name = "「 Goto 」" })
+4243 |
+4244 |   value21 = nil
+4245 |   RegisterDropdown((Tab:AddDropdown({
+4246 |     Name = "Choose who you want to Goto",
+4247 |     Description = nil,
+4248 |     Options = getgenv().SharedPlayersList,
+4249 |     Callback = function(value130)
+4250 |       value21 = value130
+4251 |       getgenv().SharedChasingPlayer = value130
+4252 |     end,
+4253 |   })))
+4254 |   Tab:AddButton({
+4255 |     Name = "Goto",
+4256 |     Description = nil,
+4257 |     Callback = function()
+4258 |       if value21 then
+4259 |         local findFirstChild41 = players:FindFirstChild(value21)
+4260 |
+4261 |         if findFirstChild41 and findFirstChild41.Character
+4262 |           and findFirstChild41.Character:FindFirstChild("HumanoidRootPart") then
+4263 |           players.LocalPlayer.Character.HumanoidRootPart.CFrame = findFirstChild41
+4264 |             .Character.HumanoidRootPart.CFrame
+4265 |         end
+4266 |       end
+4267 |     end,
+4268 |   })
+4269 |   players.PlayerRemoving:Connect(function(p33)
+4270 |     if v44 == p33 then
+4271 |       v44 = nil
+4272 |
+4273 |       if v43 then
+4274 |         toggleView(false)
+4275 |         sanderXYUI:MakeNotification({
+4276 |           Name = "Sander X",
+4277 |           Content = p33.Name .. " has left",
+4278 |           Image = "rbxassetid://4483345998",
+4279 |           Time = 5,
+4280 |         })
+4281 |       end
+4282 |     end
+4283 |   end)
+4284 |
+4285 |   function maintainView()
+4286 |     while wait() do
+4287 |       if v43 and v44 then
+4288 |         local v123 = v44
+4289 |
+4290 |         if v123 and workspaceService.CurrentCamera.CameraSubject ~= v123.Character then
+4291 |           workspaceService.CurrentCamera.CameraSubject = v123.Character
+4292 |         end
+4293 |       end
+4294 |     end
+4295 |   end
+4296 |
+4297 |   spawn(maintainView)
+4298 |
+4299 |   Tab:AddSection({ Name = "「 Effects Add-ons 」" })
+4300 |   Tab:AddTextbox({
+4301 |     Name = "Gravity",
+4302 |     Description = "",
+4303 |     Default = tostring(workspace.Gravity),
+4304 |     Callback = function(value131)
+4305 |       local gravity = tonumber(value131)
+4306 |
+4307 |       if gravity then
+4308 |         workspace.Gravity = gravity
+4309 |         print("?", ".")
+4310 |       else
+4311 |         print(".")
+4312 |       end
+4313 |     end,
+4314 |   })
+4315 |
+4316 |   function f10()
+4317 |     userInputService.JumpRequest:connect(function()
+4318 |       if value22 then
+4319 |         players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid"):ChangeState("Jumping")
+4320 |       end
+4321 |     end)
+4322 |   end
+4323 |
+4324 |   value22 = false
+4325 |
+4326 |   Tab:AddToggle({
+4327 |     Name = "Infinite Jump",
+4328 |     Default = false,
+4329 |     Callback = function(value132)
+4330 |       value22 = value132
+4331 |
+4332 |       if value22 then
+4333 |         f10()
+4334 |       end
+4335 |     end,
+4336 |   })
+4337 |   Tab:AddButton({
+4338 |     Name = "Click Teleport",
+4339 | [omitted] External script loading
+4340 |   })
+4341 |   Tab:AddButton({
+4342 |     Name = "Telekinesis",
+4343 | [omitted] External script loading
+4344 |   })
+4345 |   Tab:AddButton({
+4346 |     Name = "illusion TP",
+4347 |     Callback = function()
+4348 | [omitted] External script loading
+4349 | [omitted] External script loading
+4350 |       )()
+4351 |     end,
+4352 |   })
+4353 |
+4354 |   v45 = false
+4355 |
+4356 |   function toggleIllusionV20()
+4357 |     v45 = not v45
+4358 |
+4359 |     if v45 then
+4360 |       while v45 do
+4361 |         players.LocalPlayer.Character.HumanoidRootPart.CFrame = players
+4362 |           .LocalPlayer.Character.HumanoidRootPart.CFrame * CFrame.new(0, 1, 0)
+4363 |         tweenService:Create(
+4364 |           players.LocalPlayer.Character.HumanoidRootPart, TweenInfo.new(1e-12),
+4365 |           {
+4366 |             CFrame = players.LocalPlayer.Character.HumanoidRootPart.CFrame
+4367 |               * CFrame.new(0, -1, 0),
+4368 |           }
+4369 |         ):Play()
+4370 |         wait(1e-12)
+4371 |         players.LocalPlayer.Character.HumanoidRootPart.CFrame = players
+4372 |           .LocalPlayer.Character.HumanoidRootPart.CFrame * CFrame.Angles(
+4373 |           math.rad(90), math.rad(180), math.rad(270)
+4374 |         )
+4375 |         tweenService:Create(
+4376 |           players.LocalPlayer.Character.HumanoidRootPart,
+4377 |           TweenInfo.new(0.001001001001001001),
+4378 |           {
+4379 |             CFrame = players.LocalPlayer.Character.HumanoidRootPart.CFrame
+4380 |               * CFrame.Angles(math.rad(90), math.rad(180), math.rad(270)),
+4381 |           }
+4382 |         ):Play()
+4383 |         wait(0.001001001001001001)
+4384 |       end
+4385 |     end
+4386 |   end
+4387 |
+4388 |   Tab:AddButton({
+4389 |     Name = "illusion V1",
+4390 |     Description = "",
+4391 |     Callback = function() toggleIllusionV20() end,
+4392 |   })
+4393 |   Tab = window:MakeTab({
+4394 |     Name = "「 ESP 」",
+4395 |     Icon = "rbxassetid://7734021680",
+4396 |     PremiumOnly = false,
+4397 |   })
+4398 |   Tab:AddParagraph("NOTE!", "Esp Allows you to stalk other players.")
+4399 |
+4400 |   currentCamera2 = workspace.CurrentCamera
+4401 |   localPlayer9 = players.LocalPlayer
+4402 |   value23 = false
+4403 |   value24 = false
+4404 |   value25 = false
+4405 |   list4 = {}
+4406 |   list5 = {}
+4407 |   list6 = {}
+4408 |
+4409 |   function f11()
+4410 |     local line = Drawing.new("Line")
+4411 |     line.Thickness = 1.5
+4412 |     line.Color = Color3.fromRGB(0, 255, 0)
+4413 |     line.Transparency = 1
+4414 |
+4415 |     return line
+4416 |   end
+4417 |
+4418 |   map = {
+4419 |     { "Head", "UpperTorso" }, { "UpperTorso", "LowerTorso" }, { "UpperTorso", "LeftUpperArm" },
+4420 |     { "LeftUpperArm", "LeftLowerArm" }, { "LeftLowerArm", "LeftHand" },
+4421 |     { "UpperTorso", "RightUpperArm" }, { "RightUpperArm", "RightLowerArm" },
+4422 |     { "RightLowerArm", "RightHand" }, { "LowerTorso", "LeftUpperLeg" },
+4423 |     { "LeftUpperLeg", "LeftLowerLeg" }, { "LeftLowerLeg", "LeftFoot" },
+4424 |     { "LowerTorso", "RightUpperLeg" }, { "RightUpperLeg", "RightLowerLeg" },
+4425 |     { "RightLowerLeg", "RightFoot" },
+4426 |   }
+4427 |
+4428 |   function f12(size, font, color3)
+4429 |     local text7 = Drawing.new("Text")
+4430 |     text7.Size = size
+4431 |     text7.Center = true
+4432 |     text7.Outline = true
+4433 |     text7.Font = font
+4434 |     text7.Color = color3
+4435 |     text7.Transparency = 1
+4436 |
+4437 |     return text7
+4438 |   end
+4439 |
+4440 |   function f17(map2)
+4441 |     for _, value133 in pairs(map2) do
+4442 |       pcall(function() value133:Remove() end)
+4443 |     end
+4444 |
+4445 |     table.clear(map2)
+4446 |   end
+4447 |
+4448 |   runService.RenderStepped:Connect(function()
+4449 |     f17(list4)
+4450 |     f17(list5)
+4451 |     f17(list6)
+4452 |
+4453 |     for _, value134 in pairs(players:GetPlayers()) do
+4454 |       if value134 ~= localPlayer9 and value134.Character then
+4455 |         local v124 = value134.Character
+4456 |         local humanoid18 = v124:FindFirstChildOfClass("Humanoid")
+4457 |         local v125 = not humanoid18
+4458 |         local head2 = v124:FindFirstChild("Head")
+4459 |
+4460 |         if not (v125 or not head2) then
+4461 |           if value23 then
+4462 |             for _, value135 in pairs(map) do
+4463 |               local findFirstChild42 = v124:FindFirstChild(value135[1])
+4464 |               local findFirstChild43 = v124:FindFirstChild(value135[2])
+4465 |
+4466 |               if findFirstChild42 and findFirstChild43 then
+4467 |                 local screenPoint, onScreen = currentCamera2:WorldToViewportPoint(
+4468 |                   findFirstChild42
+4469 |                   .Position
+4470 |                 )
+4471 |                 local screenPoint2, onScreen2 = currentCamera2:WorldToViewportPoint(
+4472 |                   findFirstChild43
+4473 |                   .Position
+4474 |                 )
+4475 |
+4476 |                 if onScreen and onScreen2 then
+4477 |                   local v126 = f11()
+4478 |                   v126.From = Vector2.new(screenPoint.X, screenPoint.Y)
+4479 |                   v126.To = Vector2.new(screenPoint2.X, screenPoint2.Y)
+4480 |                   v126.Visible = true
+4481 |
+4482 |                   table.insert(list4, v126)
+4483 |                 end
+4484 |               end
+4485 |             end
+4486 |           end
+4487 |
+4488 |           if value24 and head2 then
+4489 |             local screenPoint3, onScreen3 = currentCamera2:WorldToViewportPoint(head2.Position
+4490 |               + Vector3.new(0, 2.7, 0))
+4491 |
+4492 |             if onScreen3 then
+4493 |               local textLabel = f12(14, 3, Color3.fromRGB(0, 255, 255))
+4494 |               textLabel.Text = value134.Name
+4495 |               textLabel.Position = Vector2.new(
+4496 |                 screenPoint3.X - textLabel.TextBounds.X / 2, screenPoint3.Y
+4497 |               )
+4498 |               textLabel.Visible = true
+4499 |
+4500 |               table.insert(list5, textLabel)
+4501 |             end
+4502 |           end
+4503 |
+4504 |           if value25 and humanoid18 and humanoid18.Health > 0 and head2 then
+4505 |             local screenPoint4, onScreen4 = currentCamera2:WorldToViewportPoint(head2.Position
+4506 |               + Vector3.new(0, 2.7, 0))
+4507 |
+4508 |             if onScreen4 then
+4509 |               local v127 = humanoid18.Health / humanoid18.MaxHealth
+4510 |
+4511 |               local textLabel2 = f12(13, 2, Color3.fromRGB(255 * (1 - v127), 255 * v127, 0))
+4512 |               textLabel2.Text = math.floor(humanoid18.Health) .. " HP"
+4513 |               textLabel2.Position = Vector2.new(
+4514 |                 screenPoint4.X - textLabel2.TextBounds.X / 2, screenPoint4.Y + 14
+4515 |               )
+4516 |               textLabel2.Visible = true
+4517 |
+4518 |               table.insert(list6, textLabel2)
+4519 |             end
+4520 |           end
+4521 |         end
+4522 |       end
+4523 |     end
+4524 |   end)
+4525 |
+4526 |   Tab:AddToggle({
+4527 |     Name = "「 Players Skeleton 」",
+4528 |     Default = false,
+4529 |     Callback = function(value136) value23 = value136 end,
+4530 |   })
+4531 |   Tab:AddToggle({
+4532 |     Name = "「 Players Name 」",
+4533 |     Default = false,
+4534 |     Callback = function(value137) value24 = value137 end,
+4535 |   })
+4536 |   Tab:AddToggle({
+4537 |     Name = "「 Players HP 」",
+4538 |     Default = false,
+4539 |     Callback = function(value138) value25 = value138 end,
+4540 |   })
+4541 |   Tab:AddToggle({
+4542 |     Name = "「 Red ESP 」",
+4543 |     Default = false,
+4544 |     Callback = function(value139)
+4545 |       local function makeHighlight(p34)
+4546 |         if p34 and p34:FindFirstChild("HumanoidRootPart") then
+4547 |           local redESP = Instance.new("Highlight")
+4548 |           redESP.Name = "RedESP"
+4549 |           redESP.Adornee = p34
+4550 |           redESP.FillColor = Color3.fromRGB(255, 0, 0)
+4551 |           redESP.OutlineColor = Color3.fromRGB(0, 0, 0)
+4552 |           redESP.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+4553 |           redESP.Parent = coreGui
+4554 |         end
+4555 |       end
+4556 |
+4557 |       if value139 then
+4558 |         for _, value140 in pairs(players:GetPlayers()) do
+4559 |           if value140 ~= players.LocalPlayer then
+4560 |             if value140.Character then
+4561 |               makeHighlight(value140.Character)
+4562 |             end
+4563 |
+4564 |             value140.CharacterAdded:Connect(function(p35)
+4565 |               if Tab.Toggles["Red ESP"].Value then
+4566 |                 makeHighlight(p35)
+4567 |               end
+4568 |             end)
+4569 |           end
+4570 |         end
+4571 |       else
+4572 |         for _, value141 in pairs(coreGui:GetChildren()) do
+4573 |           if value141:IsA("Highlight") and value141.Name == "RedESP" then
+4574 |             value141:Destroy()
+4575 |           end
+4576 |         end
+4577 |       end
+4578 |     end,
+4579 |   })
+4580 |   Tab = window:MakeTab({
+4581 |     Name = "「 Skin 」",
+4582 |     Icon = "rbxassetid://7734021680",
+4583 |     PremiumOnly = false,
+4584 |   })
+4585 |   Tab:AddParagraph("NOTE!", "New Skins Update Thanks to AntekWoszszek!")
+4586 |   Tab:AddDropdown({
+4587 |     Name = "History Skins (designer: AntekWoszszczczek):",
+4588 |     Default = "",
+4589 |     Options = {
+4590 |       "Soviet Parade Honor Guard", "Adolf Hitler", "Joseph Stalin (Summer)", "Joseph Stalin",
+4591 |       "Russian Military", "Joseph Pilsudski",
+4592 |     },
+4593 |     Callback = function(value142)
+4594 |       local remotes2 = replicatedStorage:WaitForChild("Remotes")
+4595 |
+4596 |       local function invokeServer4(p36)
+4597 |         args = { p36 }
+4598 | [omitted] Server or synthetic interaction
+4599 |       end
+4600 |
+4601 |       local function getChildren10()
+4602 |         local localPlayer39 = players.LocalPlayer
+4603 |         local v128 = localPlayer39.Character or localPlayer39.CharacterAdded:Wait()
+4604 |         local wear = replicatedStorage.Remotes.Wear
+4605 |
+4606 |         for _, value143 in pairs(v128:GetChildren()) do
+4607 |           zxzxc = value143:GetAttribute("AssetId")
+4608 |
+4609 |           if zxzxc then
+4610 | [omitted] Server or synthetic interaction
+4611 |             task.wait(0.8)
+4612 |           end
+4613 |         end
+4614 |       end
+4615 |
+4616 |       getChildren10()
+4617 |
+4618 |       task.wait(0.7)
+4619 |
+4620 |       for _, value144 in ipairs(({
+4621 |         ["Soviet Parade Honor Guard"] = {
+4622 |           118536406779730, 15021364705, 15021355462, 16105355696,
+4623 |         },
+4624 |         ["Adolf Hitler"] = {
+4625 |           11239746088, 4316217088, 10921859516, 16184013489, 16184592736, 14899151967,
+4626 |           14908167675, 14908173231, 14874157306, 14874139380, 14955417006,
+4627 |         },
+4628 |         ["Joseph Stalin (Summer)"] = {
+4629 |           17445142384, 120661421599580, 4786863817, 122265100718580, 126885328997060,
+4630 |           18440672984, 13895617178, 7074764, 17328278372, 83036664569432, 127355706606440,
+4631 |         },
+4632 |         ["Joseph Stalin"] = {
+4633 |           17659733801, 125740357143100, 16112939546, 4786863817, 90508774599329, 14076202938,
+4634 |         },
+4635 |         ["Russian Military"] = {
+4636 |           17444923689, 120661421599580, 139159664014920, 124529348795530, 15987386690,
+4637 |           15987392677,
+4638 |         },
+4639 |         ["Joseph Pilsudski"] = {
+4640 |           14998424781, 98436513420827, 13743105272, 4080162638, 4995497755, 14076202938,
+4641 |           12330311832, 13462890800, 13569618532, 14678432527, 1424226224,
+4642 |         },
+4643 |       })[value142] or {}) do
+4644 |         invokeServer4(value144)
+4645 |         task.wait(1)
+4646 |       end
+4647 |     end,
+4648 |   })
+4649 |   Tab:AddDropdown({
+4650 |     Name = "SCP Skins (designer: AntekWoszszczczek):",
+4651 |     Default = "",
+4652 |     Options = { "Cloud-9", "Nu-7", "E-11", "C.I.", "Eta-10", "S.D" },
+4653 |     Callback = function(value145)
+4654 |       local remotes3 = replicatedStorage:WaitForChild("Remotes")
+4655 |
+4656 |       local function invokeServer5(p37)
+4657 |         args = { p37 }
+4658 | [omitted] Server or synthetic interaction
+4659 |       end
+4660 |
+4661 |       local function getChildren11()
+4662 |         local localPlayer40 = players.LocalPlayer
+4663 |         local v129 = localPlayer40.Character or localPlayer40.CharacterAdded:Wait()
+4664 |
+4665 |         ddddc = replicatedStorage.Remotes.Wear
+4666 |
+4667 |         for _, value146 in pairs(v129:GetChildren()) do
+4668 |           zxzxc = value146:GetAttribute("AssetId")
+4669 |
+4670 |           if zxzxc then
+4671 | [omitted] Server or synthetic interaction
+4672 |             task.wait(0.8)
+4673 |           end
+4674 |         end
+4675 |       end
+4676 |
+4677 |       getChildren11()
+4678 |
+4679 |       task.wait(0.7)
+4680 |
+4681 |       for _, value147 in ipairs(({
+4682 |         ["Cloud-9"] = {
+4683 |           10551267917, 6192981736, 6192983565, 18657457046, 80791950806860, 12383357842,
+4684 |           13327087857, 16603970693, 7499448880, 7499442692, 17115008941, 17114995034,
+4685 |           18505418001, 138824935436570, 15834711710, 11515963408, 15961368062,
+4686 |         },
+4687 |         ["Nu-7"] = {
+4688 |           10551267917, 16271056264, 6192981736, 6192983565, 18657457046, 80791950806860,
+4689 |           12383357842, 13327087857, 16603970693, 7499448880, 7499442692, 17115008941,
+4690 |           17114995034, 18828895266, 17430994449, 13600740755, 9958477344, 15961368062,
+4691 |         },
+4692 |         ["E-11"] = {
+4693 |           18642628074, 18657457046, 80791950806860, 12383357842, 13327087857, 16603970693,
+4694 |           11515963408, 940828186,
+4695 |         },
+4696 |         ["C.I."] = {
+4697 |           7480383200, 18505418001, 5170390923, 5161461677, 80791950806860, 12383357842,
+4698 |           13327087857, 16603970693, 14952204288, 13862460626,
+4699 |         },
+4700 |         ["Eta-10"] = {
+4701 |           18657457046, 80791950806860, 12383357842, 13327087857, 16603970693, 14527795635,
+4702 |           7901972046, 1342894685, 4523936040,
+4703 |         },
+4704 |         ["S.D"] = {
+4705 |           18759636287, 18657457046, 80791950806860, 12383357842, 13327087857, 16603970693,
+4706 |           13603100880, 13603103554,
+4707 |         },
+4708 |       })[value145] or {}) do
+4709 |         invokeServer5(value147)
+4710 |         task.wait(1)
+4711 |       end
+4712 |     end,
+4713 |   })
+4714 |   Tab:AddDropdown({
+4715 |     Name = "Meme Skins (designer: AntekWoszszczczek):",
+4716 |     Default = "",
+4717 |     Options = {
+4718 |       "Golden TrollFace", "Delux Rock", "Bo Sinn", "Mickey Mouse (sus)", "Freak Bob",
+4719 |       "Konon (1963-2025)",
+4720 |     },
+4721 |     Callback = function(value148)
+4722 |       local remotes4 = replicatedStorage:WaitForChild("Remotes")
+4723 |
+4724 |       local function invokeServer6(p38)
+4725 |         args = { p38 }
+4726 | [omitted] Server or synthetic interaction
+4727 |       end
+4728 |
+4729 |       local function getChildren12()
+4730 |         asasd = players.LocalPlayer
+4731 |         szxzx = asasd.Character or asasd.CharacterAdded:Wait()
+4732 |         ddddc = replicatedStorage.Remotes.Wear
+4733 |
+4734 |         for _, value149 in pairs(szxzx:GetChildren()) do
+4735 |           zxzxc = value149:GetAttribute("AssetId")
+4736 |
+4737 |           if zxzxc then
+4738 | [omitted] Server or synthetic interaction
+4739 |             task.wait(0.8)
+4740 |           end
+4741 |         end
+4742 |       end
+4743 |
+4744 |       getChildren12()
+4745 |
+4746 |       task.wait(0.7)
+4747 |       skins = {
+4748 |         ["Golden TrollFace"] = { 13271314856, 2178906609, 4307509960 },
+4749 |         ["Delux Rock"] = { 12451225178, 8998922811, 5231223671 },
+4750 |         ["Bo Sinn"] = {
+4751 |           6374467232, 5193622313, 12299883619, 16830658322, 17401807242, 16647841799,
+4752 |           16647845700, 16647839692, 13895692779,
+4753 |         },
+4754 |         ["Mickey Mouse (sus)"] = {
+4755 |           18265941623, 18265954265, 6069138311, 119319658122980, 18964656939, 6905334557,
+4756 |         },
+4757 |         ["Freak Bob"] = { 18440963919, 226948064, 17475516808 },
+4758 |         ["Konon (1963-2025)"] = {
+4759 |           13033117874, 10975301608, 14720386664, 17660929664, 14076202938,
+4760 |         },
+4761 |       }
+4762 |
+4763 |       for _, value150 in ipairs(skins[value148] or {}) do
+4764 |         invokeServer6(value150)
+4765 |         task.wait(0.4)
+4766 |       end
+4767 |     end,
+4768 |   })
+4769 |   Tab:AddDropdown({
+4770 |     Name = "Horror Skins (designed by Wojtes_BMW):",
+4771 |     Default = "",
+4772 |     Options = { "Jeff The Killer", "Black Eye", "Chucky", "Pennywise", "Terrifier", "Scream" },
+4773 |     Callback = function(value151)
+4774 |       local remotes5 = replicatedStorage:WaitForChild("Remotes")
+4775 |
+4776 |       local function invokeServer7(p39)
+4777 |         args = { p39 }
+4778 | [omitted] Server or synthetic interaction
+4779 |       end
+4780 |
+4781 |       local function getChildren13()
+4782 |         local localPlayer41 = players.LocalPlayer
+4783 |         local v130 = localPlayer41.Character or localPlayer41.CharacterAdded:Wait()
+4784 |         local wear2 = replicatedStorage.Remotes.Wear
+4785 |
+4786 |         for _, value152 in pairs(v130:GetChildren()) do
+4787 |           local assetId = value152:GetAttribute("AssetId")
+4788 |
+4789 |           if assetId then
+4790 | [omitted] Server or synthetic interaction
+4791 |             task.wait(0.8)
+4792 |           end
+4793 |         end
+4794 |       end
+4795 |
+4796 |       getChildren13()
+4797 |
+4798 |       task.wait(0.7)
+4799 |
+4800 |       for _, value153 in ipairs(({
+4801 |         ["Jeff The Killer"] = {
+4802 |           133835024489500, 80142632821053, 138995226702240, 14738607601, 18766113807,
+4803 |         },
+4804 |         ["Black Eye"] = { 122987998732170, 12163311814, 12876048513 },
+4805 |         Chucky = { 72466957849040, 7493861040, 7493862899, 119240453879740 },
+4806 |         Pennywise = { 17744620277, 4974346489, 4974360150, 16144852434 },
+4807 |         Terrifier = { 137431636953340, 106768351310780, 114536935165542, 15255132990 },
+4808 |         Scream = { 109813920830660, 138995226702240, 14742104860, 12876048513 },
+4809 |       })[value151] or {}) do
+4810 |         invokeServer7(value153)
+4811 |         task.wait(0.41)
+4812 |       end
+4813 |     end,
+4814 |   })
+4815 |   Tab:AddSection({ Name = "「 Copy Skin 」" })
+4816 |
+4817 |   players2 = players
+4818 |   replicatedStorage2 = replicatedStorage
+4819 |   localPlayer10 = players2.LocalPlayer
+4820 |   value26 = nil
+4821 |   RegisterDropdown((Tab:AddDropdown({
+4822 |     Name = "「 Select Player 」",
+4823 |     Default = "",
+4824 |     Options = getgenv().SharedPlayersList,
+4825 |     Callback = function(value154)
+4826 |       value26 = value154
+4827 |       getgenv().SharedChasingPlayer = value154
+4828 |     end,
+4829 |   })))
+4830 |
+4831 |   function invokeServer2(p40)
+4832 |     args = { p40 }
+4833 | [omitted] Server or synthetic interaction
+4834 |   end
+4835 |
+4836 |   function fireServer2(p41)
+4837 |     local v131 = p41.Character
+4838 |
+4839 |     if not v131 then
+4840 |       return
+4841 |     end
+4842 |
+4843 |     local bodyColors = v131:FindFirstChildOfClass("BodyColors")
+4844 |
+4845 |     if not bodyColors then
+4846 |       return
+4847 |     end
+4848 |
+4849 |     args = { bodyColors.HeadColor.Name }
+4850 | [omitted] Server or synthetic interaction
+4851 |       unpack(args)
+4852 |     )
+4853 |   end
+4854 |
+4855 |   function invokeServer(p42)
+4856 |     local humanoid19 = p42.Character and p42.Character:FindFirstChildOfClass("Humanoid")
+4857 |
+4858 |     if not humanoid19 then
+4859 |       return
+4860 |     end
+4861 |
+4862 |     local getAppliedDescription = humanoid19:GetAppliedDescription()
+4863 |     args = {
+4864 |       {
+4865 |         getAppliedDescription.Torso, getAppliedDescription.RightArm,
+4866 |         getAppliedDescription.LeftArm, getAppliedDescription.RightLeg,
+4867 |         getAppliedDescription.LeftLeg, getAppliedDescription.Head,
+4868 |       },
+4869 |     }
+4870 | [omitted] Server or synthetic interaction
+4871 |       unpack(args)
+4872 |     )
+4873 |   end
+4874 |
+4875 |   function RemoveAllItems()
+4876 |     character = localPlayer10.Character
+4877 |
+4878 |     if not character then
+4879 |       return
+4880 |     end
+4881 |
+4882 |     if not character:FindFirstChildOfClass("Humanoid") then
+4883 |       return
+4884 |     end
+4885 |
+4886 |     args = { { 0, 0, 0, 0, 0, 0 } }
+4887 | [omitted] Server or synthetic interaction
+4888 |       unpack(args)
+4889 |     )
+4890 |     local count3 = 0
+4891 |
+4892 |     while count3 < 10 do
+4893 |       remaining = {}
+4894 |       count3 = count3 + 1
+4895 |
+4896 |       for _, value155 in pairs(character:GetChildren()) do
+4897 |         local assetId2 = value155:GetAttribute("AssetId")
+4898 |
+4899 |         if assetId2 then
+4900 |           table.insert(remaining, { obj = value155, id = assetId2 })
+4901 |         end
+4902 |       end
+4903 |
+4904 |       if #remaining == 0 then
+4905 |         break
+4906 |       end
+4907 |
+4908 |       for _, value156 in pairs(remaining) do
+4909 | [omitted] Server or synthetic interaction
+4910 |         task.wait(0.3)
+4911 |       end
+4912 |
+4913 |       task.wait(0.5)
+4914 |       stillRemaining = 0
+4915 |
+4916 |       for _, value157 in pairs(character:GetChildren()) do
+4917 |         if value157:GetAttribute("AssetId") then
+4918 |           stillRemaining = stillRemaining + 1
+4919 |         end
+4920 |       end
+4921 |
+4922 |       if stillRemaining == 0 then
+4923 |         break
+4924 |       end
+4925 |     end
+4926 |   end
+4927 |
+4928 |   function f18(p43)
+4929 |     local humanoid20 = p43.Character and p43.Character:FindFirstChildOfClass("Humanoid")
+4930 |
+4931 |     if not humanoid20 then
+4932 |       return
+4933 |     end
+4934 |
+4935 |     local getAppliedDescription2 = humanoid20:GetAppliedDescription()
+4936 |     clothingIds = {
+4937 |       getAppliedDescription2.Shirt, getAppliedDescription2.Pants,
+4938 |       getAppliedDescription2.GraphicTShirt,
+4939 |     }
+4940 |
+4941 |     for _, value158 in ipairs(clothingIds) do
+4942 |       if value158 ~= 0 then
+4943 |         task.wait(1)
+4944 |         invokeServer2(value158)
+4945 |       end
+4946 |     end
+4947 |   end
+4948 |
+4949 |   function findFirstChild7()
+4950 |     if value26 then
+4951 |       local findFirstChild44 = players2:FindFirstChild(value26)
+4952 |
+4953 |       if findFirstChild44 then
+4954 |         RemoveAllItems()
+4955 |         getChildren4(findFirstChild44)
+4956 |         task.wait(1)
+4957 |         invokeServer(findFirstChild44)
+4958 |         f18(findFirstChild44)
+4959 |         fireServer2(findFirstChild44)
+4960 |       end
+4961 |     end
+4962 |   end
+4963 |
+4964 |   function getChildren4(p44)
+4965 |     local v132 = p44.Character
+4966 |
+4967 |     if not v132 then
+4968 |       return
+4969 |     end
+4970 |
+4971 |     for _, value159 in pairs(v132:GetChildren()) do
+4972 |       local assetId3 = value159:GetAttribute("AssetId")
+4973 |
+4974 |       if assetId3 then
+4975 |         invokeServer2(assetId3)
+4976 |         task.wait(1)
+4977 |       end
+4978 |     end
+4979 |   end
+4980 |
+4981 |   Tab:AddButton({ Name = "Copy Selected Player", Callback = function() findFirstChild7() end })
+[4982-5289 omitted] Explicit and self-harm animation routines
+5290 |   Tab:AddSection({ Name = "「 Hats 」" })
+5291 |   Tab:AddDropdown({
+5292 |     Name = "「 Hats With Sound 」",
+5293 |     Default = "",
+5294 |     Options = {
+5295 |       "Brighteyes Bloxy Cola Hat", "Brighteyes Witches Brew Hat", "Telamons Chicken Suit",
+5296 |     },
+5297 |     Callback = function(value174)
+5298 |       local v135 = ({
+5299 |         ["Brighteyes Bloxy Cola Hat"] = 24114402,
+5300 |         ["Brighteyes Witches Brew Hat"] = 305888394,
+5301 |         ["Telamons Chicken Suit"] = 24112667,
+5302 |       })[value174]
+5303 |
+5304 |       if v135 then
+5305 |         args = { v135 }
+5306 | [omitted] Server or synthetic interaction
+5307 |           unpack(args)
+5308 |         )
+5309 |       end
+5310 |     end,
+5311 |   })
+5312 |   Tab:AddDropdown({
+5313 |     Name = "「 Valkyrie Helmets 」",
+5314 |     Default = "",
+5315 |     Options = {
+5316 |       "Valkyrie Helm", "Valkyrie Shine Time", "Blackvalk", "Emerald Valkyrie", "Ice Valkyrie",
+5317 |     },
+5318 |     Callback = function(value175)
+5319 |       local v136 = ({
+5320 |         ["Valkyrie Helm"] = 1365767,
+5321 |         ["Valkyrie Shine Time"] = 1180433861,
+5322 |         Blackvalk = 124730194,
+5323 |         ["Emerald Valkyrie"] = 2830437685,
+5324 |         ["Ice Valkyrie"] = 4390891467,
+5325 |       })[value175]
+5326 |
+5327 |       if v136 then
+5328 |         args = { v136 }
+5329 | [omitted] Server or synthetic interaction
+5330 |           unpack(args)
+5331 |         )
+5332 |       end
+5333 |     end,
+5334 |   })
+5335 |   Tab:AddSection({ Name = "「 Box 」" })
+5336 |   Tab:AddDropdown({
+5337 |     Name = "「 Custom Meme Skin 」",
+5338 |     Default = "",
+5339 |     Options = {
+5340 |       "Rowan Atkinson Gta San", "BIG-Shocked-Cat-Suit", "cow", "Bingo Cat",
+5341 |       "Sorry ure Not a Sigma", "Ninja Low Taper", "Messi Meme", "Trans Skibidi Toilet",
+5342 |       "Very Stupid Dog", "Alien Cat", "Weird Flamingo", "FreakBob", "Eye Rah",
+5343 |     },
+5344 |     Callback = function(value176)
+5345 |       local v137 = ({
+5346 |         ["Rowan Atkinson Gta San"] = 116402119240980,
+5347 |         ["BIG-Shocked-Cat-Suit"] = 18752680390,
+5348 |         cow = 85625404668612,
+5349 |         ["Bingo Cat"] = 139201938342970,
+5350 |         ["Sorry ure Not a Sigma"] = 17340267926,
+5351 |         ["Ninja Low Taper"] = 109436770624970,
+5352 |         ["Messi Meme"] = 18573595009,
+5353 |         ["Trans Skibidi Toilet"] = 98307487515780,
+5354 |         ["Very Stupid Dog"] = 18890105692,
+5355 |         ["Alien Cat"] = 102716512580820,
+5356 |         ["Weird Flamingo"] = 17263434058,
+5357 |         FreakBob = 86848374418738,
+5358 |         ["Eye Rah"] = 104061352253700,
+5359 |       })[value176]
+5360 |
+5361 |       if v137 then
+5362 |         args = { v137 }
+5363 | [omitted] Server or synthetic interaction
+5364 |           unpack(args)
+5365 |         )
+5366 |       end
+5367 |     end,
+5368 |   })
+5369 |   Tab:AddDropdown({
+5370 |     Name = "「  Custom Horror Skin 」",
+5371 |     Default = "",
+5372 |     Options = {
+5373 |       "Jeft The Killer NightMare", "Locked in alien", "Scary Monster", "terrifying Monster",
+5374 |       "Yellow Boy", "Very Scary Girl", "Weird Scary Dark Girl", "Scary Stick Boy",
+5375 |       "A jump with fish-shaped teeth", "CaseOh",
+5376 |     },
+5377 |     Callback = function(value177)
+5378 |       local v138 = ({
+5379 |         ["Jeft The Killer NightMare"] = 85901474083461,
+5380 |         ["Locked in alien"] = 72288004345481,
+5381 |         ["Scary Monster"] = 18838943375,
+5382 |         ["terrifying Monster"] = 116049312535591,
+5383 |         ["Yellow Boy"] = 111996080812170,
+5384 |         ["Very Scary Girl"] = 106715720963490,
+5385 |         ["Weird Scary Dark Girl"] = 131341742032120,
+5386 |         ["Scary Stick Boy"] = 87859729921468,
+5387 |         ["A jump with fish-shaped teeth"] = 18736808278,
+5388 |         CaseOh = 87025677280527,
+5389 |       })[value177]
+5390 |
+5391 |       if v138 then
+5392 |         args = { v138 }
+5393 | [omitted] Server or synthetic interaction
+5394 |           unpack(args)
+5395 |         )
+5396 |       end
+5397 |     end,
+5398 |   })
+5399 |   Tab:AddDropdown({
+5400 |     Name = "「 Custom Eltoria RX750 」",
+5401 |     Default = "",
+5402 |     Options = { "White", "Yellow", "Red", "Black" },
+5403 |     Callback = function(value178)
+5404 |       local remotes6 = replicatedStorage:WaitForChild("Remotes")
+5405 |       local v139 = {
+5406 |         White = 4435389917,
+5407 |         Yellow = 4332375148,
+5408 |         Red = 4506965901,
+5409 |         Black = 4585144193,
+5410 |       }
+5411 |
+5412 |       if v139[value178] then
+5413 |         args = { v139[value178] }
+5414 | [omitted] Server or synthetic interaction
+5415 |       end
+5416 |     end,
+5417 |   })
+5418 |   Tab:AddSection({ Name = "Box V2" })
+5419 |   Tab:AddDropdown({
+5420 |     Name = " (V2) Custom Horror Skins:",
+5421 |     Default = "",
+5422 |     Options = {
+5423 |       "Jeff The Killer", "Siren Head", "Smile Dog", "Mario Victim 1", "Jermas Eyes", "SCP-096",
+5424 |       "Scary Girl", "AYUWOKI", "Eyes", "Phen-228",
+5425 |     },
+5426 |     Callback = function(value179)
+5427 |       local remotes7 = replicatedStorage:WaitForChild("Remotes")
+5428 |       local v140 = {
+5429 |         ["Jeff The Killer"] = 14502327402,
+5430 |         ["Siren Head"] = 15133314794,
+5431 |         ["Smile Dog"] = 14761007249,
+5432 |         ["Mario Victim 1"] = 14732524763,
+5433 |         ["Jermas Eyes"] = 14817978441,
+5434 |         ["SCP-096"] = 14952594200,
+5435 |         ["Scary Girl"] = 14567023223,
+5436 |         AYUWOKI = 17215935156,
+5437 |         Eyes = 14701936208,
+5438 |         ["Phen-228"] = 17289564307,
+5439 |       }
+5440 |
+5441 |       if v140[value179] then
+5442 |         args = { v140[value179] }
+5443 | [omitted] Server or synthetic interaction
+5444 |       end
+5445 |     end,
+5446 |   })
+5447 |   Tab:AddDropdown({
+5448 |     Name = "(V2) Custom Meme Skin:",
+5449 |     Default = "",
+5450 |     Options = {
+5451 |       "cashOh Bro", "Nikocado Avocado", "Shrek", "Arab WallTuh", "Sigma Dog", "Black Man",
+5452 |       "Socked Guy", "Sussy Dog", "Dog Meme", "Looksmaxing", "Dr cheatson", "Pig Explosion",
+5453 |       "Tyler", "Kai cenat", "Chipi chipi Cat", "Super Idol", "Ronaldo",
+5454 |     },
+5455 |     Callback = function(value180)
+5456 |       local remotes8 = replicatedStorage:WaitForChild("Remotes")
+5457 |       local v141 = {
+5458 |         ["cashOh Bro"] = 17040765338,
+5459 |         ["Nikocado Avocado"] = 15036970502,
+5460 |         Shrek = 15105007162,
+5461 |         ["Arab WallTuh"] = 14605941742,
+5462 |         ["Sigma Dog"] = 17198646013,
+5463 |         ["Black Man"] = 17378489658,
+5464 |         ["Socked Guy"] = 14952570512,
+5465 |         ["Sussy Dog"] = 17253063048,
+5466 |         ["Dog Meme"] = 14753332139,
+5467 |         Looksmaxing = 17803036342,
+5468 |         ["Dr cheatson"] = 18254304785,
+5469 |         ["Pig Explosion"] = 17678916331,
+5470 |         Tyler = 17327750447,
+5471 |         ["Kai cenat"] = 15588677056,
+5472 |         ["Chipi chipi Cat"] = 15696360871,
+5473 |         ["Super Idol"] = 15228571817,
+5474 |         Ronaldo = 14967090040,
+5475 |       }
+5476 |
+5477 |       if v141[value180] then
+5478 |         args = { v141[value180] }
+5479 | [omitted] Server or synthetic interaction
+5480 |       end
+5481 |     end,
+5482 |   })
+5483 |   Tab = window:MakeTab({
+5484 |     Name = "「 Troll 」",
+5485 |     Icon = "rbxassetid://7734021680",
+5486 |     PremiumOnly = false,
+5487 |   })
+5488 |   Tab:AddSection({ Name = "「 SpeedWalk/JumpPower 」" })
+5489 |   Tab:AddSlider({
+5490 |     Name = "「 SpeedWalk 」",
+5491 |     Min = 16,
+5492 |     Max = 350,
+5493 |     Default = 5,
+5494 |     Color = Color3.fromRGB(255, 255, 255),
+5495 |     Increment = 10,
+5496 |     ValueName = "Speed",
+5497 |     Callback = function(value181)
+5498 |       players.LocalPlayer.Character.Humanoid.WalkSpeed = value181
+5499 |     end,
+5500 |   })
+5501 |   Tab:AddSlider({
+5502 |     Name = "「 JumpPower 」",
+5503 |     Min = 50,
+5504 |     Max = 350,
+5505 |     Default = 5,
+5506 |     Color = Color3.fromRGB(255, 255, 255),
+5507 |     Increment = 10,
+5508 |     ValueName = "Jump",
+5509 |     Callback = function(value182)
+5510 |       players.LocalPlayer.Character.Humanoid.JumpPower = value182
+5511 |     end,
+5512 |   })
+[5513-5778 omitted] Automated invitations and targeting
+5779 |   Tab:AddToggle({
+5780 |     Name = "「 Spectate Player 」",
+5781 |     Default = false,
+5782 |     Callback = function(value191)
+5783 |       local currentCamera4 = workspace.CurrentCamera
+5784 |
+5785 |       if not currentCamera4 then
+5786 |         return
+5787 |       end
+5788 |
+5789 |       if value191 then
+5790 |         if not chasingPlayer then
+5791 |           return
+5792 |         elseif not getgenv().CameraConnection then
+5793 |           local connect11 = runService.Heartbeat:Connect(function()
+5794 |             local findFirstChild45 = players3:FindFirstChild(chasingPlayer)
+5795 |
+5796 |             if findFirstChild45 and findFirstChild45.Character then
+5797 |               local humanoid22 = findFirstChild45.Character:FindFirstChildOfClass("Humanoid")
+5798 |
+5799 |               if humanoid22 then
+5800 |                 currentCamera4.CameraSubject = humanoid22
+5801 |                 return
+5802 |               end
+5803 |             end
+5804 |
+5805 |             f16(getgenv().CameraConnection)
+5806 |             getgenv().CameraConnection = nil
+5807 |
+5808 |             if localPlayer6 and localPlayer6.Character then
+5809 |               local humanoid23 = localPlayer6.Character:FindFirstChildOfClass("Humanoid")
+5810 |
+5811 |               if humanoid23 then
+5812 |                 currentCamera4.CameraSubject = humanoid23
+5813 |               end
+5814 |             end
+5815 |           end)
+5816 |
+5817 |           if connect11 then
+5818 |             getgenv().CameraConnection = connect11
+5819 |           end
+5820 |         end
+5821 |       else
+5822 |         f16(getgenv().CameraConnection)
+5823 |         getgenv().CameraConnection = nil
+5824 |
+5825 |         if localPlayer6 and localPlayer6.Character then
+5826 |           local humanoid24 = localPlayer6.Character:FindFirstChildOfClass("Humanoid")
+5827 |
+5828 |           if humanoid24 then
+5829 |             currentCamera4.CameraSubject = humanoid24
+5830 |           end
+5831 |         end
+5832 |       end
+5833 |     end,
+5834 |   })
+5835 |   Tab:AddSection({ Name = "「 Boombox 」(GAMEPASS!)" })
+5836 |
+5837 |   musicId = ""
+5838 |
+5839 |   Tab:AddTextbox({
+5840 |     Name = "「 Enter Music ID 」",
+5841 |     Default = "",
+5842 |     TextDisappear = false,
+5843 |     Callback = function(value192) musicId = value192 end,
+5844 |   })
+5845 |   Tab:AddButton({
+5846 |     Name = "Play Boombox Music",
+5847 |     Callback = function()
+5848 |       if musicId ~= "" then
+5849 |         args = { "ToolMusicText", musicId }
+5850 | [omitted] Server or synthetic interaction
+5851 |           unpack(args)
+5852 |         )
+5853 |       end
+5854 |     end,
+5855 |   })
+5856 |   Tab:AddDropdown({
+5857 |     Name = "Music For Boombox",
+5858 |     Options = {
+5859 |       "PLAYBOI CARTTI - JUMPIN", "Phonk", "Dreaming", "Poland", "Life Styl3", "Porsche?",
+5860 |       "Pushing Forward", "Universe", "Funk Festa", "Goofy Phonk",
+5861 |     },
+5862 |     Callback = function(value193)
+5863 |       Nigga = ({
+5864 |         ["PLAYBOI CARTTI - JUMPIN"] = "136089291723510",
+5865 |         Phonk = "17422173467",
+5866 |         Dreaming = "92770692696583",
+5867 |         Poland = "89446012745308",
+5868 |         ["Life Styl3"] = "106431836746309",
+5869 |         ["Porsche?"] = "6789012345",
+5870 |         ["Pushing Forward"] = "134037306729704",
+5871 |         Universe = "118888943008373",
+5872 |         ["Funk Festa"] = "103409297553965",
+5873 |         ["Goofy Phonk"] = "105832154444494",
+5874 |       })[value193]
+5875 |
+5876 |       if Nigga then
+5877 |         args = { "ToolMusicText", Nigga }
+5878 | [omitted] Server or synthetic interaction
+5879 |           unpack(args)
+5880 |         )
+5881 |       end
+5882 |     end,
+5883 |   })
+[5884-5948 omitted] Repetitive object duplication
+5949 | end
+5950 |
+5951 | OrionLib:Init()
+5952 | wait(0)
+5953 |
+5954 | for i12 = 1, 100000 do
+5955 |   updatePlayersList()
+5956 |   wait(10)
+5957 | end

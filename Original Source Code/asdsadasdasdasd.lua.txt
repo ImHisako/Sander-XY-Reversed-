@@ -1,0 +1,21 @@
+Source reference | asdsadasdasdasd.lua
+Original SHA-256 | dbdc729e2cbf830c4ec0780f39f712a5b3260ab92b0179ed6e9d00564dce1f39
+Original lines   | 221
+Numbered excerpts for review only. Brackets mark omitted material.
+
+0001 | local player = game.Players.LocalPlayer
+0002 | local Wielkikutas = {
+[3-187 omitted] Account identifiers and associated notes
+0188 | }
+0189 | local function Kutas(userId)
+0190 |     for _, whitelistedId in ipairs(Wielkikutas) do
+0191 |         if whitelistedId == userId then
+0192 |             return true
+0193 |         end
+0194 |     end
+0195 |     return false
+0196 | end
+0197 | if Kutas(player.UserId) then
+0198 | else
+[199-220 omitted] Client-freezing routine
+0221 | end
