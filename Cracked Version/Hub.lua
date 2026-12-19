@@ -111,14 +111,23 @@ local function close()
 	ui:Destroy()
 end
 local delux = edition == "Delux"
-local accent = delux and Color3.fromRGB(255, 202, 90) or Color3.fromRGB(0, 255, 255)
-ui.Themes.Default.Stroke = accent
-ui.Themes.Default.TextDark = accent
+if delux then
+	ui.Themes.Default.Stroke = Color3.fromRGB(255, 255, 255)
+	ui.Themes.Default.TextDark = Color3.fromRGB(255, 255, 255)
+	ui.Themes.Default.Text = Color3.fromRGB(0, 255, 255)
+end
 local window = ui:MakeWindow({
-	Name = modules.Brand .. "  •  " .. edition, IntroEnabled = false, HidePremium = true,
+	Name = modules.Brand .. "  •  " .. edition, IntroEnabled = false, HidePremium = not delux,
 })
+if delux then
+	local info = window:MakeTab({ Name = "「 Information 」", Icon = "rbxassetid://7734021680" })
+	info:AddParagraph("V2 Summer", "Delux by SanderDev. Local edition for all players.")
+	info:AddTextbox({ Name = "Roblox Account", Default = "https://www.roblox.com/users/3016844381/profile" })
+	info:AddTextbox({ Name = "Roblox Group", Default = "https://www.roblox.com/communities/35289663" })
+end
 local home = window:MakeTab({ Name = "Settings", Icon = "rbxassetid://7734021680" })
 home:AddParagraph(modules.Brand, "Select a tool to add it to your inventory. To reopen the panel, use the left Ctrl key or the button at the top.")
+local grantedTools = delux and {} or nil
 local function addTool(tab, label, module)
 	local busy = false
 	tab:AddButton({ Name = label, Callback = function()
@@ -132,6 +141,7 @@ local function addTool(tab, label, module)
 				return
 			end
 			local tool = module(modules.Brand)
+			if grantedTools then table.insert(grantedTools, tool) end
 			onClose(function()
 				local equipped = player.Character and tool.Parent == player.Character
 				local human = equipped and player.Character:FindFirstChildOfClass("Humanoid")
@@ -153,7 +163,7 @@ end
 addTool(home, "Click Teleport", modules.ClickTeleport)
 home:AddParagraph("Click Teleport", "Equip the tool and select a point on the ground to move to.")
 movement(window)
-local ok, reason = pcall(registerEdition, modules, window, addTool, onClose)
+local ok, reason = pcall(registerEdition, modules, window, addTool, onClose, grantedTools)
 if not ok then
 	close()
 	error(reason, 0)

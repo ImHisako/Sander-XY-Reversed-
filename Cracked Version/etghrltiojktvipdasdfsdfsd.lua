@@ -1,9 +1,10 @@
-local modules, window, addTool, onClose = ...
+local modules, window, addTool, onClose, pages = ...
 local players = game:GetService("Players")
 local player = players.LocalPlayer
 local run = game:GetService("RunService")
 
 local function tab(name)
+	if pages then return assert(pages[name], name) end
 	return window:MakeTab({ Name = name, Icon = "rbxassetid://7734021680" })
 end
 
@@ -157,7 +158,9 @@ local function avatar()
 		refresh()
 	end })
 	local preset = role:AddDropdown({
-		Name = "Custom Name", Options = { modules.Brand, "HACKER", "DARK WEB", "2026", "1x1x1x1", "OWNER" },
+		Name = "Custom Name", Options = pages and {
+			"HACKER", "SANDER XY THE BEST", "DARK WEB", "2026", "1x1x1x1", "OWNER", "BYE SANDER X FOREVER!",
+		} or { modules.Brand, "HACKER", "DARK WEB", "2026", "1x1x1x1", "OWNER" },
 		Callback = function(value)
 			nameBox.Text = value
 			name = value
@@ -297,11 +300,20 @@ local function view()
 	local page = tab("People")
 	page:AddParagraph("Local camera", "Use the normal camera to view a player. Unequip FreeCam before switching views.")
 	local status = page:AddLabel("Viewing yourself")
-	local watching, subject, previous, removing
+	local watching, subject, previous, removing, respawning
 	local camera = workspace.CurrentCamera
 	local originalFov, slider, syncing
+	local selected, viewToggle, syncingToggle
+	local function showViewState(active)
+		if viewToggle and viewToggle.Value ~= active then
+			syncingToggle = true
+			viewToggle:Set(active)
+			syncingToggle = false
+		end
+	end
 	local function stopWatching()
 		if removing then removing:Disconnect() end
+		if respawning then respawning:Disconnect() respawning = nil end
 		if subject and camera and camera.Parent and camera.CameraSubject == subject then
 			local character = player.Character
 			local own = character and character:FindFirstChildOfClass("Humanoid")
@@ -309,6 +321,7 @@ local function view()
 			if target then camera.CameraSubject = target end
 		end
 		watching, subject, previous, removing = nil, nil, nil, nil
+		showViewState(false)
 		status:Set("Viewing yourself")
 	end
 	local function restoreView()
@@ -330,6 +343,28 @@ local function view()
 		end
 		return camera
 	end
+	local function watch(other)
+		if removing then removing:Disconnect() end
+		if respawning then respawning:Disconnect() respawning = nil end
+		if not watching then previous = camera.CameraSubject end
+		watching = other
+		subject = other.Character:FindFirstChildOfClass("Humanoid")
+		camera.CameraSubject = subject
+		status:Set("Viewing " .. other.DisplayName)
+		if pages then
+			selected = other
+			showViewState(true)
+			respawning = other.CharacterAdded:Connect(function(character)
+				local human = character:WaitForChild("Humanoid", 10)
+				if human and watching == other and other.Character == character and workspace.CurrentCamera == camera then
+					subject = human
+					camera.CameraSubject = subject
+				end
+			end)
+		else
+			removing = other.CharacterRemoving:Connect(stopWatching)
+		end
+	end
 	local function step(delta)
 		if not getCamera() then return end
 		local available = {}
@@ -346,13 +381,49 @@ local function view()
 			return
 		end
 		local index = table.find(available, watching) or (delta > 0 and 0 or 1)
-		if removing then removing:Disconnect() end
-		watching = available[(index - 1 + delta) % #available + 1]
-		if not subject then previous = camera.CameraSubject end
-		subject = watching.Character:FindFirstChildOfClass("Humanoid")
-		removing = watching.CharacterRemoving:Connect(stopWatching)
-		camera.CameraSubject = subject
-		status:Set("Viewing " .. watching.DisplayName)
+		watch(available[(index - 1 + delta) % #available + 1])
+	end
+	if pages then
+		page:AddTextbox({ Name = "Player Name", Callback = function(value)
+			if not getCamera() then return end
+			local query = value:match("^%s*(.-)%s*$"):lower()
+			local match
+			local ambiguous = false
+			for _, other in ipairs(players:GetPlayers()) do
+				if query ~= "" and other ~= player then
+					local username = other.Name:lower()
+					local display = other.DisplayName:lower()
+					if username == query then
+						match = other
+						ambiguous = false
+						break
+					end
+					if username:sub(1, #query) == query or display:sub(1, #query) == query then
+						if match then ambiguous = true end
+						match = other
+					end
+				end
+			end
+			if match and not ambiguous and match.Character and match.Character:FindFirstChildOfClass("Humanoid") then
+				selected = match
+				if watching then watch(match) else status:Set("Selected " .. match.DisplayName) end
+			else
+				selected = nil
+				stopWatching()
+				if query ~= "" then status:Set(ambiguous and "Enter a longer name" or "Player unavailable") end
+			end
+		end })
+		viewToggle = toggle(page, "View", function(active)
+			if syncingToggle then return end
+			if not active then
+				stopWatching()
+			elseif getCamera() and selected and selected.Character and selected.Character:FindFirstChildOfClass("Humanoid") then
+				watch(selected)
+			else
+				showViewState(false)
+				status:Set("Select a player with a character to view")
+			end
+		end)
 	end
 	page:AddButton({ Name = "Previous player", Callback = function() step(-1) end })
 	page:AddButton({ Name = "Next player", Callback = function() step(1) end })
@@ -366,6 +437,7 @@ local function view()
 	})
 	page:AddButton({ Name = "Reset view", Callback = restoreView })
 	local leaving = players.PlayerRemoving:Connect(function(other)
+		if selected == other then selected = nil end
 		if other == watching then stopWatching() end
 	end)
 	local respawn = player.CharacterAdded:Connect(stopWatching)

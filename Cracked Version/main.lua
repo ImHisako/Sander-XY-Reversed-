@@ -531,7 +531,7 @@ tbl["4f"].TextColor3 = Color3.fromRGB(255, 255, 255)
 tbl["4f"].Size = UDim2.new(0, 258, 0, 73)
 tbl["4f"].BorderColor3 = Color3.fromRGB(0, 0, 0)
 tbl["4f"].Text =
-	"Delux is free for everyone. It includes FreeCam, Telekinesis and colorful trails."
+	"Delux is free for everyone. Customize your avatar, try trails, play music and use the spectator camera."
 tbl["4f"].Position = UDim2.new(0.00117, 0, 0.54248, 0)
 tbl["50"] = Instance.new("Frame", tbl["3c"])
 tbl["50"].BorderSizePixel = 0
@@ -867,7 +867,7 @@ tbl["7b"].FontFace = Font.new(
 tbl["7b"].TextColor3 = Color3.fromRGB(255, 255, 0)
 tbl["7b"].Size = UDim2.new(0, 109, 0, 60)
 tbl["7b"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-tbl["7b"].Text = "Delux • Tools and effects"
+tbl["7b"].Text = "Delux • Avatar, music and tools"
 tbl["7b"].Position = UDim2.new(0.52766, 0, 0.53719, 0)
 
 local launcher, panel = tbl["1"], tbl.a

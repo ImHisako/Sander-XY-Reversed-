@@ -26,8 +26,13 @@ Use **Settings → Go back to the menu.** to change editions. **Left Ctrl** or t
 | Free | Tools | FreeCam and Telekinesis |
 | Free | People | Local spectator view, field of view and camera reset |
 | Free | Radio | 62 playlist entries, custom audio ID, playback, loop and volume |
-| Delux | Delux | FreeCam and Telekinesis |
-| Delux | Effects | Color Trail and Blue Flames |
+| Delux | Information | Edition, original creator profile and group |
+| Delux | You | Roleplay card, name presets, RGB text, fire, smoke, glow and trails |
+| Delux | Fun | Color Trail, Blue Flames, local tool inventory, Spin and Illusion V1 avatar poses |
+| Delux | Car/Boat/Bike | Radio playlists, audio ID, playback, loop and volume on this device |
+| Delux | Toggle Core | RGB preview for 15 named items while equipped |
+| Delux | People | FreeCam, Telekinesis, spectator by username or display name, field of view and reset |
+| Delux | Skin | Body colors, Rainbow Skin and accessory visibility |
 
 Select a tool to add it to your backpack, then equip it. In FreeCam, use WASD to move, Q/E to descend or ascend, and the mouse wheel to zoom. Unequip to restore your camera. Telekinesis moves a local glowing orb.
 
@@ -41,7 +46,7 @@ Both **Run Delux** buttons now open the same local edition without checking the 
 
 ## Reverse-engineered architecture
 
-The original launcher downloaded separate Free and Delux scripts. They duplicated most of the interface logic, and Delux depended on a missing file called `SanderXYdeluxui.lua`. The reconstruction shares the window, settings and movement controls. The hub starts only the selected edition. Free registers its own tabs independently of Delux.
+The original Delux script references an external UI library. The local build applies its cyan text and white borders to the bundled UI. Delux groups the local controls into the corresponding original tabs and uses the existing Settings and PG pages for navigation and movement. [Original Delux theme](https://raw.githubusercontent.com/kigredns/testUIDK/refs/heads/main/SanderXYdeluxui.lua)
 
 Both entry points call `Main` with the same ten modules. [SanderXY.lua](SanderXY.lua) embeds them as Luau functions. [Loader.lua](Loader.lua) downloads, verifies and compiles each file before starting the launcher.
 
@@ -50,11 +55,11 @@ Both entry points call `Main` with the same ten modules. [SanderXY.lua](SanderXY
 | Main | [main.lua](Cracked%20Version/main.lua) | Runs the intro, shows the edition selector and opens the hub. |
 | Intro | [SanderXYINTRO.lua](Cracked%20Version/SanderXYINTRO.lua) | Displays the loading animation and removes it when finished. |
 | Hub | [Hub.lua](Cracked%20Version/Hub.lua) | Builds Settings and PG, starts the selected edition and cleans up on return to the menu. |
-| Free | [etghrltiojktvipdasdfsdfsd.lua](Cracked%20Version/etghrltiojktvipdasdfsdfsd.lua) | Registers the Free avatar, effects, tools, camera and radio controls. |
-| FreeRadio | [FreeRadio.lua](Cracked%20Version/FreeRadio.lua) | Stores the three original playlists and controls local audio playback for Free. |
+| Free | [etghrltiojktvipdasdfsdfsd.lua](Cracked%20Version/etghrltiojktvipdasdfsdfsd.lua) | Builds the Free tabs and supplies shared local controls to the Delux sections. |
+| FreeRadio | [FreeRadio.lua](Cracked%20Version/FreeRadio.lua) | Stores the three original playlists and controls local audio playback. |
 | UI | [SanderXYUI.lua](Cracked%20Version/SanderXYUI.lua) | Provides windows, tabs, buttons, sliders and notifications for both editions. |
 | ClickTeleport | [Click Teleport.lua](Cracked%20Version/Click%20Teleport.lua) | Creates the shared tool for moving to a selected point. |
-| Delux | [main11.lua](Cracked%20Version/main11.lua) | Registers the Delux and Effects tabs and restores enabled effects after respawn. |
+| Delux | [main11.lua](Cracked%20Version/main11.lua) | Registers the Delux sections, local inventory controls, poses and color previews. |
 | FreeCam | [FreeCamBySanderDev.lua](Cracked%20Version/FreeCamBySanderDev.lua) | Completes the unfinished camera controls and restores the previous view on unequip. |
 | Telekinesis | [Telekinesis.lua](Cracked%20Version/Telekinesis.lua) | Creates a local orb, moves it while the player holds the control and removes it on unequip. |
 
