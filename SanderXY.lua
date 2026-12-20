@@ -1086,7 +1086,7 @@ task.spawn(function()
 		ScreenGui:Destroy()
 		loadstring(
 			game:HttpGet(
-				"https://raw.githubusercontent.com/IceMael6/sadadadasarfFFWEEFEFSSEFES/refs/heads/main/etghrltiojktvipdasdfsdfsd.lua"
+				"https://raw.githubusercontent.com/ImHisako/Sander-XY-Reversed-/refs/heads/main/Source%20%2B%20Bypass/etghrltiojktvipdasdfsdfsd.lua"
 			)
 		)()
 	end)
@@ -1098,7 +1098,7 @@ task.spawn(function()
 		ScreenGui:Destroy()
 		loadstring(
 			game:HttpGet(
-				"https://raw.githubusercontent.com/IceMael6/sadadadasarfFFWEEFEFSSEFES/refs/heads/main/11.lua"
+				"https://raw.githubusercontent.com/ImHisako/Sander-XY-Reversed-/refs/heads/main/Source%20%2B%20Bypass/main11.lua"
 			)
 		)()
 	end)
