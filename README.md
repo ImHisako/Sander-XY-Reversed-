@@ -26,13 +26,16 @@ Use **Settings → Go back to the menu.** to change editions. **Left Ctrl** or t
 | Free | Tools | FreeCam and Telekinesis |
 | Free | People | Local spectator view, field of view and camera reset |
 | Free | Radio | 62 playlist entries, custom audio ID, playback, loop and volume |
-| Delux | Information | Edition, original creator profile and group |
-| Delux | You | Roleplay card, name presets, RGB text, fire, smoke, glow and trails |
+| Delux | Information | Original release notes and buttons to copy the creator profile and group URLs |
+| Delux | You | Roleplay card, name presets, RGB text, fire, smoke, glow, trails, Anti Sit and FreeCam |
 | Delux | Fun | Color Trail, Blue Flames, local tool inventory, Spin and Illusion V1 avatar poses |
 | Delux | Car/Boat/Bike | Radio playlists, audio ID, playback, loop and volume on this device |
 | Delux | Toggle Core | RGB preview for 15 named items while equipped |
-| Delux | People | FreeCam, Telekinesis, spectator by username or display name, field of view and reset |
+| Delux | People | Named spectator, gravity text entry, Infinite Jump, Click Teleport, FreeCam, Telekinesis, field of view and reset |
 | Delux | Skin | Body colors, Rainbow Skin and accessory visibility |
+| Delux | Troll | Player dropdown and Spectate Player toggle |
+
+In Delux, **People → View** uses the first two characters of the name you enter. It selects the first matching username or display name, as the original did. **Troll → Spectate Player** lets you select an exact username from the current player list. Both controls follow the selected character after respawn.
 
 Select a tool to add it to your backpack, then equip it. In FreeCam, use WASD to move, Q/E to descend or ascend, and the mouse wheel to zoom. Unequip to restore your camera. Telekinesis moves a local glowing orb.
 
@@ -43,6 +46,27 @@ In Free, **You**, **Skin** and **Fun** preview changes on your own client. In **
 The original Delux startup script checked the player's Roblox user ID against an allowlist. For anyone outside the list, it started two endless loops. One repeatedly allocated large tables, and the other kept creating objects in the game world. Together they could exhaust client resources and freeze or crash the session.
 
 Both **Run Delux** buttons now open the same local edition without checking the player's ID or requiring a purchase. The [old access-check file](Cracked%20Version/asdsadasdasdasd.lua) contains only `return true`. Neither entry point loads it. The unlock applies to the features listed above in this client-side reconstruction.
+
+### Comparison with the original Delux tabs
+
+The original defines twelve tabs. The release notes on its Information page describe that original build. The table below records what the local edition implements. [Original Delux script](Original%20Source%20Code/main11.lua)
+
+| Original tab | Comparison |
+| --- | --- |
+| Information | The welcome text, version, changelog and two clipboard URLs come from the original. Hosts without clipboard support show the URL. |
+| Carnival | The original automates gameplay input. This tab is omitted. |
+| You | Anti Sit disables the seated state and responds to seat transitions. FreeCam uses the bundled camera tool. The roleplay, body and particle controls are local previews of features that originally requested game-side changes. |
+| Fun | The local tool and effect controls differ from the original inventory and physics actions. For example, the original Restart Items resets the character's health. The local inventory control returns tools to the backpack. |
+| House | The original controls affect house permissions, house audio or the player's world position. This tab is omitted. |
+| Car/Boat/Bike | The local radio plays on the listener's device. The original used vehicle audio and included controls affecting vehicles in the world. |
+| Teleport | The original moves the player's character to named destinations. This tab is omitted. |
+| Toggle Core | The local RGB preview recolors an already equipped item. The original also requested items and game-side color changes. |
+| People | View selects a character by name. Gravity accepts a number. The tool buttons use the bundled implementations. Actions against other players and shared physics objects are omitted. |
+| ESP | The original tracks other players and provides through-wall overlays. This tab is omitted. |
+| Skin | The current tab previews body color and accessory visibility. The original outfit catalog and copy-skin actions used the game's customization system. |
+| Troll | The player selector and Spectate Player control operate the local camera. The existing PG controls handle movement with different slider ranges. The original also included family, shared audio and item actions. |
+
+The supplied FreeCam file ends inside its equip handler, after the field-of-view input function. The bundled completion supplies the rest of the camera lifecycle. Exact behavior for that missing portion is unverified. [Supplied FreeCam source](Original%20Source%20Code/FreeCamBySanderDev.lua)
 
 ## Reverse-engineered architecture
 

